@@ -21,7 +21,7 @@
   --sombra:0 22px 40px -24px rgba(20,36,68,.38);
   --saida:cubic-bezier(.16,1,.3,1);
   --pad:clamp(20px,5vw,72px);
-  --topo:72px;
+  --topo:72px;--ancora:72px;
 }
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0;padding:0}
@@ -45,10 +45,11 @@ p{text-wrap:pretty}
 
 /* ---------- topo ---------- */
 .topo{position:sticky;top:0;z-index:20;background:var(--branco)}
-.topo-in{height:var(--topo);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid var(--fio)}
+.topo-in{height:var(--topo);display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:20px;align-items:center;border-bottom:1px solid var(--fio)}
 .marca{justify-self:start;color:var(--navy);text-decoration:none;border-radius:4px}
 .marca svg{height:23px;width:auto}
-.topo nav{display:flex;gap:30px}
+/* doze seções em uma linha, no meio do espaço entre a marca e o botão. O espaço entre elas acompanha a largura: 30 px em 1440, 20 px em 1280 */
+.topo nav{display:flex;justify-self:center;gap:clamp(15px,calc(6.25vw - 60px),30px)}
 .topo nav a{position:relative;color:var(--apoio);text-decoration:none;font-size:15px;font-weight:500;line-height:var(--topo);transition:color .15s}
 .topo nav a:hover{color:var(--navy)}
 .topo nav a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--rosa);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--saida)}
@@ -63,6 +64,8 @@ p{text-wrap:pretty}
 .topo .bt{justify-self:end;padding:10px 15px;border-radius:8px}
 
 /* ---------- capa ---------- */
+/* o item Capa, a marca e o "Voltar ao topo" levam ao alto da página, com a barra inteira à vista */
+#capa{scroll-margin-top:200px}
 .abre{text-align:center;padding:54px 0 70px}
 h1{font-size:60px;line-height:1.04;letter-spacing:-.028em}
 .abre p{margin:18px auto 0;max-width:600px;font-size:20px;line-height:1.5;color:var(--apoio)}
@@ -156,7 +159,7 @@ h1{font-size:60px;line-height:1.04;letter-spacing:-.028em}
 .arte img{width:100%;height:100%;object-fit:cover}
 
 /* ---------- seções ---------- */
-.sec{padding-block:120px;scroll-margin-top:var(--topo)}
+.sec{padding-block:120px;scroll-margin-top:var(--ancora)}
 .sec-h{margin-bottom:64px;align-items:baseline}
 .sec-h h2{grid-column:1/5;font-size:44px;line-height:1.08;letter-spacing:-.022em}
 .sec-h p{grid-column:5/12;font-size:20px;line-height:1.5;max-width:58ch}
@@ -322,6 +325,7 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
 .t24{font-size:24px;line-height:1.25;letter-spacing:-.012em;font-weight:600}
 .t20{font-size:20px;line-height:1.5;color:var(--texto)}
 .t17{font-size:17px;line-height:1.6;color:var(--texto);max-width:60ch}
+.escala .am .t17{max-width:540px}
 .t15{font-size:15px;line-height:1.45;font-weight:500;color:var(--apoio)}
 .t13{font-size:13px;line-height:1.4;font-weight:500;color:var(--apoio)}
 .numeros{width:100%;border-collapse:collapse}
@@ -334,7 +338,7 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
 
 /* aplicações */
 .fundo{background:var(--fundo);border-top:1px solid var(--fio)}
-.apl{scroll-margin-top:var(--topo)}
+.apl{scroll-margin-top:var(--ancora)}
 .deck{row-gap:44px;align-items:start}
 .deck > header{grid-column:1/5}
 .deck > header h3{font-size:32px;line-height:1.16;letter-spacing:-.018em}
@@ -389,6 +393,8 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
 .fig-site .jan{grid-area:1/1/2/21;margin-bottom:44px}
 .fig-site .cel{grid-area:1/19/2/25}
 .fig-portal .jan{width:83.333%}
+/* telas do app: três celulares lado a lado, o mesmo celular do site */
+.fig-app{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.2vw,32px);align-items:start}
 /* admin, o tema escuro: o navy vira o fundo, e a janela sai pela borda direita da página */
 .adm{background:var(--navy);color:#fff;padding-block:104px;overflow:hidden}
 .adm ::selection{background:var(--bege);color:var(--navy)}
@@ -414,6 +420,162 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
 .conversa td b{display:block;font-size:17px;font-weight:600;color:var(--navy);line-height:1.35}
 .conversa td span{color:var(--texto)}
 .conversa tr > :last-child{padding-right:0}
+
+/* logo: cada cor de logo com os fundos em que ela vale, a área de proteção, o tamanho mínimo e os erros */
+.lg{scroll-margin-top:var(--ancora)}
+.ficha > header h4{font-size:20px;line-height:1.25;letter-spacing:-.008em;font-weight:600;color:var(--navy);text-wrap:balance}
+.ficha > header .chip{margin-top:16px}
+.ficha-alto{align-items:start}
+.fundos{display:grid;gap:12px}
+.fd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;align-items:center}
+.campo{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);overflow:hidden;border-radius:12px;color:var(--f,var(--navy))}
+.campo::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(20,36,68,.1);pointer-events:none}
+.campo span{display:grid;place-items:center;background:var(--b,var(--branco))}
+.campo span + span{box-shadow:inset 1px 0 0 rgba(20,36,68,.1)}
+.fd .campo{height:112px}
+.fd .campo svg{width:min(120px,66%);height:auto}
+.fd figcaption{font-size:15px;line-height:1.45}
+.fd-n{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.fd-n b{font-size:17px;font-weight:600;color:var(--navy);line-height:1.3}
+.fd-n span{font-weight:500;color:var(--apoio)}
+.fd figcaption p{margin-top:4px;max-width:44ch}
+/* área de proteção: o diagrama sai das medidas do próprio logo (letra e com 123 de altura, espaço livre de 41) */
+.zona-campo{display:grid;place-items:center;padding:52px 40px;border-radius:16px;background:var(--fundo)}
+.zona-campo svg{width:min(100%,640px);height:auto;color:var(--navy)}
+.zona-campo [class^="z-"]{vector-effect:non-scaling-stroke;fill:none;stroke-width:1}
+.zona-campo .z-livre{fill:var(--rosa-claro);fill-opacity:.62;stroke:none}
+.z-borda{stroke:var(--rosa)}
+.z-canto{stroke:var(--rosa);stroke-opacity:.5}
+.z-regua{stroke:var(--navy)}
+.z-guia{stroke:var(--navy);stroke-opacity:.4;stroke-dasharray:3 4}
+.zona-campo .z-terco{stroke:var(--rosa);stroke-width:3}
+.prop-leg i.q{border-radius:3px}
+.prop-leg i.t{width:3px;height:14px;margin-inline:4px 5px;border-radius:0;box-shadow:none}
+/* tamanho mínimo: o logo no tamanho real, em três larguras */
+.tamanhos{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr);border-top:1px solid var(--fio)}
+.tamanhos li{padding:30px 24px 2px 0}
+.tamanhos li + li{padding-left:24px;border-left:1px solid var(--fio)}
+.tamanhos li:last-child{padding-right:0}
+.tamanhos div{display:flex;align-items:flex-end;height:60px;margin-bottom:22px;color:var(--navy)}
+.tamanhos svg{height:auto}
+.tm-64 svg{width:64px}
+.tm-120 svg{width:120px}
+.tm-200 svg{width:200px}
+.tamanhos b{display:block;font-size:17px;font-weight:600;color:var(--navy)}
+/* o que não fazer: o logo real, deformado só aqui */
+.lg-nao{border-bottom:1px solid var(--fio)}
+.lg-nao .dupla{margin-top:0}
+.nao-lista{list-style:none;margin-top:20px;max-width:34ch;border-top:1px solid var(--fio-forte)}
+.nao-lista li,.erro figcaption{display:flex;align-items:flex-start;gap:9px;font-size:15px;line-height:1.45}
+.nao-lista li{padding:13px 0;border-bottom:1px solid var(--fio)}
+.nao-lista .ic,.erro .ic{margin-top:3px;color:var(--apoio)}
+.vitrine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}
+.erro .campo{aspect-ratio:8/5}
+.erro .campo svg{width:54%;height:auto}
+.erro figcaption{margin-top:14px}
+.erro-estica .campo svg{transform:scale(1.36,.58)}
+.erro-gira .campo svg{transform:rotate(-11deg)}
+.erro-efeito .campo svg{overflow:visible;filter:drop-shadow(0 7px 5px rgba(20,36,68,.42))}
+.erro-efeito .campo path{fill:var(--branco);stroke:currentColor;stroke-width:7;stroke-linejoin:round}
+
+/* arquivos */
+.arqs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.arq{min-width:0;background:var(--branco);border:1px solid var(--fio);border-radius:14px;overflow:hidden}
+.arq .campo{height:132px;border-radius:0;border-bottom:1px solid var(--fio)}
+.arq .campo::after{content:none}
+.arq .campo svg{width:48%;height:auto}
+.arq figcaption{padding:16px 18px 18px}
+.arq-n{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.arq-n b{font-size:17px;font-weight:600;color:var(--navy);line-height:1.3}
+.arq-n span{font-size:15px;font-weight:500;color:var(--apoio)}
+.arq .chips{margin-top:14px}
+.arqs + .regras{margin-top:28px}
+.fontes{width:100%;border-collapse:collapse}
+.fontes th{text-align:left;font-weight:500}
+.fontes thead th{font-size:15px;color:var(--apoio);padding:0 0 12px;line-height:1.3}
+.fontes tbody th,.fontes td{border-top:1px solid var(--fio);padding:17px 24px 17px 0;vertical-align:baseline;font-size:15px;line-height:1.45}
+.fontes tbody th{width:40%;font-size:17px;font-weight:600;color:var(--navy)}
+.fontes td{text-wrap:balance}
+.fontes tr > :last-child{padding-right:0}
+.fontes td a{display:flex;width:fit-content;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+.fontes td a + a{margin-top:6px}
+.todas .prop{height:56px}
+.todas-pe{margin-top:20px;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.todas .prop-leg{margin-top:0;display:grid;grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:10px 56px}
+.todas .prop-leg b{color:var(--apoio);font-weight:500}
+
+/* voz: a lista de regras dentro da ficha, as tabelas de nome e de número (no desenho da tabela de fontes) e o que cada lado ouve */
+.vz{scroll-margin-top:var(--ancora)}
+#fundacao,#produto{scroll-margin-top:var(--ancora)}
+[id^="voz-"],[id^="foto-"],[id^="fundacao-"],[id^="logo-"],[id^="cores-"],[id^="tipografia-"],[id^="aplicacoes-"],[id^="produto-"]{scroll-margin-top:calc(var(--ancora) + 24px)}
+.regras-ficha{border-top:0}
+.regras-ficha div:first-child{padding-top:0}
+.regras-ficha div:last-child{border-bottom:0;padding-bottom:0}
+.nomes tbody th{width:34.3%;font-size:15px;font-weight:500;color:var(--apoio)}
+.nomes thead th:nth-child(2){width:17%}
+.nomes td b{font-size:17px;font-weight:600;color:var(--navy)}
+.ditos tbody th{width:23%}
+.ditos thead th:last-child{width:31%}
+.ditos + .nota{margin:44px 0 14px}
+/* três colunas separadas por fio, como a lista de pesos. A marca de cor diz de quem é a coluna: navy é a empresa, rosa é o profissional */
+.vz-lados{padding-block:88px;border-bottom:1px solid var(--fio)}
+.lados{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--fio)}
+.lado-f{min-width:0;padding:32px 32px 4px 0}
+.lado-f + .lado-f{padding-left:32px;border-left:1px solid var(--fio)}
+.lado-f:last-child{padding-right:0}
+.lado-f h4{font-size:20px;line-height:1.25;letter-spacing:-.008em;font-weight:600;color:var(--navy);text-wrap:balance}
+.lado-f > div > p{margin-top:12px;max-width:60ch}
+.lado-f .receita{margin-top:24px}
+.lado-f .receita div{grid-template-columns:64px 1fr}
+.sec.vz-fim{padding-top:44px}
+.vz-fim .ficha:first-child{border-top:0}
+
+/* fotografia: duas peças reais, inteiras, abaixo das regras de uso na peça */
+/* série de fotos: duas largas em cima, cinco em pé embaixo, sempre inteiras */
+.foto-bloco{margin-bottom:64px}
+.foto-serie{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:16px}
+.foto-serie figure{grid-column:span 2;min-width:0}
+.foto-serie figure.larga{grid-column:span 5}
+.foto-serie img{width:100%;height:auto;border-radius:5px;box-shadow:0 0 0 1px var(--fio)}
+.foto-serie figcaption{margin-top:10px;font-size:14px;line-height:1.4;color:var(--apoio)}
+.foto-par{margin-top:44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.foto-par .cap-h{row-gap:2px}
+.foto-par + .nota{margin-top:24px}
+
+/* guia de uso: a tabela das peças e a dos dois lados, no desenho da tabela de fontes. Cada passo é um link para a seção, com o bloco ao lado */
+.rotas{width:100%;border-collapse:collapse}
+.rotas th{text-align:left;font-weight:500}
+.rotas thead th{font-size:15px;color:var(--apoio);padding:0 24px 12px 0;line-height:1.3}
+.rotas tbody th,.rotas td{border-top:1px solid var(--fio);padding:20px 24px 22px 0;vertical-align:baseline;font-size:15px;line-height:1.45}
+.rotas tbody th{font-size:17px;font-weight:600;color:var(--navy);line-height:1.35}
+.rotas tr > :last-child{padding-right:0}
+/* as colunas caem na grade da página: na tabela das peças a segunda coluna começa na coluna 5, onde começa a abertura da seção, e a última na coluna 10 */
+.pecas tbody th{width:34%}
+.pecas thead th:last-child{width:23.5%}
+.quem tbody th{width:25.7%;white-space:nowrap}
+.quem thead th:last-child{width:35.6%}
+.quem .pele{display:inline-flex;margin:0 10px 0 0;vertical-align:-3px}
+.passos{list-style:none;display:grid;gap:6px;counter-reset:passo}
+.passos li{counter-increment:passo;display:flex;align-items:baseline;gap:9px}
+.passos li::before{content:counter(passo);flex:none;width:1ch;font-size:13px;font-weight:600;line-height:1;color:var(--apoio);font-variant-numeric:tabular-nums lining-nums}
+.vai{text-decoration:none;color:var(--texto)}
+.vai b{font-weight:600;color:var(--navy);text-decoration:underline;text-decoration-color:var(--rosa);text-decoration-thickness:1.5px;text-underline-offset:.22em;transition:text-decoration-thickness .15s}
+.vai:hover b{text-decoration-thickness:2.5px}
+.rotas .vai b{font-size:17px;line-height:1.35}
+.uso-fecho{margin-top:56px}
+.uso-fecho div{grid-column:5/13;padding-top:28px;border-top:1px solid var(--fio)}
+
+/* sinais de alerta: a lista do “não” dentro da ficha, um grupo por ficha, com a regra de origem ao lado de cada item */
+.al{border-top:1px solid var(--fio)}
+.nao-ficha{margin-top:0;max-width:none;border-top:0}
+.nao-ficha li{display:grid;grid-template-columns:16px minmax(0,1fr) calc((100% - 168px) / 8 * 3 + 48px);column-gap:12px;row-gap:4px;align-items:baseline;padding:18px 0;font-size:17px;line-height:1.5}
+.nao-ficha li:first-child{padding-top:0}
+.nao-ficha li:last-child{border-bottom:0;padding-bottom:0}
+.nao-ficha .ic{align-self:start;margin-top:5px}
+.nao-ficha li > span{padding-right:24px;text-wrap:pretty}
+.nao-ficha .vai{justify-self:start;font-size:15px;line-height:1.45;color:var(--apoio)}
+.nao-ficha .vai b{font-weight:500;color:inherit;text-decoration-color:var(--rosa);text-decoration-thickness:1px;transition:color .15s,text-decoration-color .15s}
+.nao-ficha .vai:is(:hover,:focus-visible) b{color:var(--navy);text-decoration-color:var(--rosa)}
 
 /* rodapé e aviso */
 .pe{border-top:1px solid var(--fio)}
@@ -442,6 +604,18 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
 
 /* ---------- 1280 e abaixo ---------- */
 @media (max-width:1340px){.sw .ic{display:none}}
+/* até 1180 as doze seções não cabem ao lado da marca e do botão: elas descem para uma faixa só delas, que rola de lado quando falta largura */
+@media (max-width:1180px){
+  :root{--topo:52px;--ancora:45px}
+  .topo{top:-55px}
+  .topo-in{height:auto;grid-template-columns:1fr auto;border-bottom:0}
+  .marca{padding-block:17px 16px}
+  .marca svg{height:21px}
+  .topo nav{grid-column:1/-1;grid-row:2;justify-self:stretch;justify-content:space-between;gap:8px;margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad);border-block:1px solid var(--fio);overflow-x:auto;scrollbar-width:none}
+  .topo nav::-webkit-scrollbar{display:none}
+  .topo nav a{font-size:13px;line-height:44px;white-space:nowrap}
+  .topo nav a::after{bottom:0}
+}
 @media (max-width:1180px){
   .mostra{grid-template-columns:repeat(6,minmax(0,1fr))}
   .m-logo{grid-column:span 6;height:auto}
@@ -479,19 +653,13 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
   .convive{margin-top:80px;row-gap:44px}
   .lado-app{max-width:620px}
   .palco + .palco{margin-top:88px}
-  .fig-site,.fig-portal{max-width:760px}
+  .fig-site,.fig-portal,.fig-app{max-width:760px}
   .adm{padding-block:80px}
   .fig-adm{--sangra:140px}
+  .nao-lista{max-width:60ch}
 }
 @media (max-width:760px){
-  :root{--topo:52px}
-  .topo{top:-55px}
-  .topo-in{height:auto;grid-template-columns:1fr auto;border-bottom:0}
-  .marca{padding-block:17px 16px}
-  .marca svg{height:21px}
-  .topo nav{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:8px;margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad);border-block:1px solid var(--fio);overflow-x:auto;scrollbar-width:none}
-  .topo nav::-webkit-scrollbar{display:none}
-  .topo nav a{font-size:13px;line-height:44px;white-space:nowrap}
+  .topo nav{gap:20px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent)}
   .abre{padding:44px 0 48px}
   h1{font-size:40px}
   .abre p{font-size:17px}
@@ -544,7 +712,7 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
   .glifos{font-size:20px}
   .pesos li{padding:22px 8px 20px 0}
   .pesos li:nth-child(even){padding-left:14px;padding-right:0}
-  .pesos p{font-size:min(34px,8.6vw);margin-bottom:14px}
+  .pesos p{font-size:min(32px,8vw);margin-bottom:14px}
   .escala,.escala tbody,.escala tr,.escala td{display:block;width:auto}
   .escala thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   .escala tr{border-top:1px solid var(--fio);padding:22px 0 24px}
@@ -579,6 +747,11 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
   .fig-site .jan{margin-bottom:16px}
   .fig-portal .jan{width:auto}
   .fig-site .cel{width:58%}
+  #produto-temas > header .nota{display:none}
+  .chip{min-height:44px;padding-inline:12px}
+  .fig-app{gap:10px}
+  .fig-app .cel{border-radius:18px;padding:3px}
+  .fig-app .cel img{border-radius:15px}
   .adm{padding-block:64px}
   .fig-adm{--sangra:56vw}
   .jan-esc .jan-barra{padding-right:calc(var(--sangra) + 8px)}
@@ -589,12 +762,78 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
   .conversa td{border:0;padding:10px 0 0;display:grid;grid-template-columns:84px 1fr;column-gap:16px}
   .conversa td::before{content:attr(data-l);grid-row:1/3;font-size:13px;font-weight:500;color:var(--apoio);padding-top:3px}
   .conversa td b,.conversa td span{grid-column:2}
+  .fundos{gap:28px}
+  .fd{grid-template-columns:1fr;row-gap:12px}
+  .fd .campo{height:104px}
+  .zona-campo{padding:28px 14px}
+  .tamanhos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tamanhos li{padding:22px 8px 20px 0}
+  .tamanhos li:nth-child(2){padding-left:14px;padding-right:0}
+  .tamanhos li:nth-child(3){grid-column:1/-1;padding-left:0;border-left:0;border-top:1px solid var(--fio)}
+  .vitrine{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}
+  .arqs{grid-template-columns:1fr;gap:12px}
+  .arq .chip,.ficha > header .chip{padding:10px 13px 10px 11px}
+  .fontes thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .fontes,.fontes tbody,.fontes tr,.fontes tbody th,.fontes td{display:block;width:auto}
+  .fontes tr{border-top:1px solid var(--fio);padding:18px 0 20px}
+  .fontes tbody th{border:0;padding:0 0 2px}
+  .fontes td{border:0;padding:10px 0 0;display:grid;grid-template-columns:104px 1fr;gap:6px 16px}
+  .fontes td::before{content:attr(data-l);grid-row:1/3;font-size:13px;font-weight:500;color:var(--apoio);padding-top:3px}
+  .fontes td a{grid-column:2}
+  .fontes td a + a{margin-top:0}
+  .todas .prop{height:44px}
+  .todas .prop-leg{grid-template-rows:none;grid-auto-flow:row}
   .aviso{bottom:18px}
+}
+/* voz e fotografia nas larguras menores: até 1180 as três colunas viram três linhas, com o nome à esquerda e o texto à direita */
+@media (max-width:1180px){
+  .lados{grid-template-columns:1fr;border-top:0}
+  .lado-f,.lado-f + .lado-f,.lado-f:last-child{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start;padding:32px 0;border-left:0;border-top:1px solid var(--fio)}
+  .lado-f:last-child{padding-bottom:4px}
+  .lado-f > header{grid-column:1/5;display:flex;align-items:center;gap:10px}
+  .lado-f .pele{margin-bottom:0}
+  .lado-f > div{grid-column:5/13}
+  .lado-f > div > p{margin-top:0}
+}
+@media (max-width:1000px){
+  .vz-lados{padding-block:72px}
+  .lado-f > header,.lado-f > div{grid-column:1/-1}
+  .lado-f > div > p{margin-top:12px}
+}
+@media (max-width:760px){
+  .sec.vz-fim{padding-top:28px}
+  .vz-lados{padding-block:56px}
+  .lado-f,.lado-f + .lado-f{padding-block:26px}
+  .ditos td:empty{display:none}
+  .ditos + .nota{margin-top:36px}
+  .foto-par{grid-template-columns:1fr;gap:36px}
+  .foto-bloco{margin-bottom:48px}
+  .foto-serie{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .foto-serie figure{grid-column:span 1}
+  .foto-serie figure.larga,.foto-serie figure:last-child{grid-column:1/-1}
+  .foto-serie figure:last-child img{aspect-ratio:3/2;object-fit:cover;object-position:50% 16%}
+  .foto-par .cap-h{flex-direction:column;gap:2px}
+}
+/* guia e alertas nas larguras menores: até 760 as tabelas viram lista, com o rótulo da coluna à esquerda, e a regra de origem desce para baixo do alerta */
+@media (max-width:1000px){
+  .uso-fecho div{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .rotas thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .rotas,.rotas tbody,.rotas tr,.rotas tbody th,.rotas td{display:block;width:auto}
+  .rotas tr{border-top:1px solid var(--fio);padding:18px 0 20px}
+  .rotas tbody th{border:0;padding:0 0 2px}
+  .rotas td{border:0;padding:10px 0 0;display:grid;grid-template-columns:104px 1fr;column-gap:16px}
+  .rotas td::before{content:attr(data-l);font-size:13px;font-weight:500;line-height:1.4;color:var(--apoio);padding-top:3px}
+  .uso-fecho{margin-top:36px}
+  .nao-ficha li{grid-template-columns:16px minmax(0,1fr);padding:15px 0}
+  .nao-ficha li > span{padding-right:0}
+  .nao-ficha .vai{grid-column:2}
 }
 </style>
 </head>
 <body>
-<a class="pular" href="#fundacao">Pular para o conteúdo</a>
+<a class="pular" href="#uso">Pular para o conteúdo</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-copiar" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2"/><path d="M10.5 5.5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4.5a2 2 0 0 0 2 2h1.5"/></symbol>
   <symbol id="i-ok" viewBox="0 0 16 16"><path d="M3 8.6l3.2 3.2L13 4.9"/></symbol>
@@ -610,11 +849,17 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
     <a class="marca" href="#capa" aria-label="estaff, início do kit"><svg id="logo-fonte" viewBox="34 34 560 163.5" fill="currentColor" aria-label="estaff" role="img"><path d="M119.415 79.4518C127.573 83.0746 134.313 88.8078 139.633 96.6162C144.422 103.51 147.543 111.494 148.962 120.569C149.778 125.88 150.133 133.583 149.955 143.572H64.789C65.2501 155.214 69.3293 163.375 77.0266 168.053C81.7088 170.972 87.3132 172.414 93.8754 172.414C100.828 172.414 106.503 170.655 110.866 167.103C113.243 165.204 115.335 162.53 117.144 159.119H148.359C147.543 166.013 143.748 172.977 137.008 180.082C126.544 191.372 111.859 197 93.0241 197C77.4523 197 63.7248 192.252 51.842 182.72C39.9592 173.223 34 157.747 34 136.291C34 116.208 39.3562 100.802 50.1039 90.0741C60.8517 79.3463 74.7919 74 91.9245 74C102.105 74.0352 111.256 75.829 119.415 79.4518ZM73.6923 105.656C69.3648 110.088 66.669 116.067 65.5339 123.594H118.209C117.641 115.539 114.945 109.454 110.05 105.269C105.191 101.118 99.1252 99.008 91.9245 99.008C84.0854 99.0431 78.0198 101.224 73.6923 105.656Z"/><path d="M186.018 156.129C186.656 161.501 188.076 165.328 190.241 167.611C194.038 171.649 201.101 173.65 211.392 173.65C217.426 173.65 222.217 172.772 225.801 170.981C229.35 169.226 231.124 166.557 231.124 163.011C231.124 159.605 229.705 157.042 226.83 155.251C223.955 153.495 213.309 150.44 194.819 146.122C181.511 142.856 172.141 138.783 166.711 133.902C161.282 129.092 158.549 122.14 158.549 113.081C158.549 102.406 162.808 93.2067 171.29 85.517C179.772 77.8273 191.731 74 207.169 74C221.791 74 233.715 76.8792 242.942 82.6377C252.17 88.3962 257.457 98.3683 258.806 112.519H228.214C227.788 108.621 226.688 105.531 224.878 103.284C221.507 99.1758 215.758 97.1393 207.666 97.1393C200.994 97.1393 196.238 98.1576 193.399 100.229C190.56 102.266 189.141 104.689 189.141 107.462C189.141 110.939 190.631 113.432 193.648 115.012C196.664 116.627 207.311 119.436 225.588 123.404C237.761 126.248 246.917 130.531 252.986 136.255C258.983 142.048 262 149.317 262 158.025C262 169.507 257.67 178.847 249.046 186.115C240.422 193.383 227.043 197 208.979 197C190.56 197 176.932 193.173 168.167 185.483C159.401 177.793 155 167.997 155 156.129H186.018Z"/><path d="M269 100.701V78.7924H285.18V46H315.182V78.7924H334V100.701H315.182V162.861C315.182 167.678 315.78 170.675 316.976 171.888C318.172 173.066 321.865 173.673 328.056 173.673C328.97 173.673 329.955 173.672 330.975 173.601C331.995 173.565 333.015 173.53 334 173.423V196.402L319.649 196.938C305.334 197.437 295.521 194.939 290.28 189.373C286.868 185.84 285.18 180.417 285.18 173.066V100.666H269V100.701Z"/><path d="M396.387 122.743C402.064 122.035 406.144 121.15 408.592 120.053C412.992 118.212 415.191 115.31 415.191 111.381C415.191 106.603 413.488 103.311 410.118 101.47C406.747 99.63 401.78 98.7452 395.287 98.7452C387.978 98.7452 382.762 100.515 379.746 104.09C377.582 106.744 376.127 110.284 375.382 114.779H345.862C346.501 104.585 349.374 96.1968 354.484 89.6134C362.609 79.349 376.553 74.2168 396.316 74.2168C409.16 74.2168 420.585 76.7652 430.59 81.8266C440.596 86.888 445.563 96.4445 445.563 110.496V164.013C445.563 167.729 445.634 172.224 445.776 177.498C445.989 181.497 446.592 184.223 447.585 185.639C448.579 187.054 450.105 188.258 452.092 189.178V197H418.81C417.888 194.629 417.249 189.107 416.894 187.019C416.54 184.966 416.256 182.595 416.043 179.94C411.785 184.506 406.889 188.399 401.354 191.62C394.719 195.407 387.233 197.283 378.895 197.283C368.25 197.283 359.451 194.275 352.497 188.222C345.543 182.17 342.065 173.64 342.065 162.597C342.065 148.262 347.636 137.856 358.812 131.45C364.95 127.946 373.963 125.468 385.849 123.946L396.387 122.743ZM415.085 136.971C413.133 138.175 411.147 139.166 409.16 139.909C407.173 140.652 404.441 141.36 400.964 141.997L394.009 143.271C387.481 144.404 382.797 145.82 379.959 147.448C375.134 150.244 372.721 154.562 372.721 160.402C372.721 165.605 374.176 169.393 377.121 171.693C380.065 174.029 383.649 175.162 387.871 175.162C394.541 175.162 400.715 173.251 406.357 169.393C411.998 165.535 414.907 158.526 415.12 148.297V136.971H415.085Z"/><path d="M516.864 34.1447C518.411 34.2533 520.555 34.4344 523.227 34.6515V60.0626C521.539 59.8454 518.657 59.6644 514.685 59.5558C510.677 59.4472 507.9 60.3521 506.389 62.3068C504.877 64.2615 504.104 66.3611 504.104 68.714C504.104 71.0668 504.104 74.3971 504.104 78.777H524V100.785H504.104V197H474.014V100.785H457V78.777H473.592V71.103C473.592 58.3251 475.666 49.529 479.849 44.7146C484.243 37.5474 494.824 34 511.626 34C513.56 34 515.317 34.0361 516.864 34.1447Z"/><path d="M586.758 34.1447C588.327 34.2533 590.504 34.4344 593.215 34.6515V60.0626C591.503 59.8454 588.577 59.6644 584.546 59.5558C580.478 59.4472 577.66 60.3521 576.126 62.3068C574.592 64.2615 573.807 66.3611 573.807 68.714C573.807 71.0668 573.807 74.3971 573.807 78.777H594V100.785H573.807V197H543.268V100.785H526V78.777H542.84V71.103C542.84 58.3251 544.944 49.529 549.19 44.7146C553.649 37.5474 564.388 34 581.442 34C583.44 34 585.188 34.0361 586.758 34.1447Z"/></svg></a>
     <nav aria-label="Seções do kit">
       <a href="#capa" aria-current="true">Capa</a>
+      <a href="#uso">Guia</a>
       <a href="#fundacao">Fundação</a>
+      <a href="#voz">Voz</a>
+      <a href="#logo">Logo</a>
       <a href="#cores">Cores</a>
       <a href="#tipografia">Tipografia</a>
+      <a href="#fotografia">Fotografia</a>
       <a href="#aplicacoes">Aplicações</a>
       <a href="#produto">Produto</a>
+      <a href="#arquivos">Arquivos</a>
+      <a href="#alertas">Alertas</a>
     </nav>
     <button class="bt bt-2" type="button" data-baixar="navy" data-hex="#142444"><svg class="ic" aria-hidden="true"><use href="#i-baixar"/></svg>Baixar logo</button>
   </div>
@@ -669,7 +914,118 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
   </div>
 </section>
 
+<!-- guia de uso -->
+<section id="uso" class="sec" data-sec>
+  <div class="w">
+    <header class="g sec-h">
+      <h2>Guia de uso</h2>
+      <p>Comece pela peça que você vai fazer. Cada linha diz o que abrir, na ordem.</p>
+    </header>
+
+    <div class="bloco-h"><h3>Pela peça</h3></div>
+    <table class="rotas pecas">
+      <thead><tr><th scope="col">Peça</th><th scope="col">Abrir, na ordem</th><th scope="col">Regra de bolso</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row">Post ou arte de social</th>
+          <td data-l="Abrir, na ordem">
+            <ol class="passos" role="list">
+              <li><a class="vai" href="#voz-lados"><b>Voz</b>: o que cada lado ouve</a></li>
+              <li><a class="vai" href="#cores-royal"><b>Cores</b>: azul royal</a></li>
+              <li><a class="vai" href="#logo-versoes"><b>Logo</b>: versões de cor</a></li>
+              <li><a class="vai" href="#fotografia"><b>Fotografia</b></a></li>
+              <li><a class="vai" href="#aplicacoes-pecas"><b>Aplicações</b>: as seis peças</a></li>
+            </ol>
+          </td>
+          <td data-l="Regra de bolso">Cada peça explica uma coisa só.</td>
+        </tr>
+        <tr>
+          <th scope="row">Apresentação ou proposta</th>
+          <td data-l="Abrir, na ordem">
+            <ol class="passos" role="list">
+              <li><a class="vai" href="#aplicacoes"><b>Aplicações</b>: apresentação</a></li>
+              <li><a class="vai" href="#tipografia"><b>Tipografia</b>: apresentações</a></li>
+              <li><a class="vai" href="#cores-apresentacao"><b>Cores</b>: tons de apresentação</a></li>
+              <li><a class="vai" href="#voz-numeros"><b>Voz</b>: números</a></li>
+            </ol>
+          </td>
+          <td data-l="Regra de bolso">Um assunto por slide.</td>
+        </tr>
+        <tr>
+          <th scope="row">Site, página ou tela do produto</th>
+          <td data-l="Abrir, na ordem">
+            <ol class="passos" role="list">
+              <li><a class="vai" href="#produto-temas"><b>Produto</b>: os dois temas</a></li>
+              <li><a class="vai" href="#tipografia-escala"><b>Tipografia</b>: escala</a></li>
+              <li><a class="vai" href="#cores-contraste"><b>Cores</b>: contraste</a></li>
+            </ol>
+          </td>
+          <td data-l="Regra de bolso">O tema claro vale no site e no portal do cliente. O tema escuro vale no admin.</td>
+        </tr>
+        <tr>
+          <th scope="row">Mensagem, e-mail ou texto de vaga</th>
+          <td data-l="Abrir, na ordem">
+            <ol class="passos" role="list">
+              <li><a class="vai" href="#voz-regras"><b>Voz</b>: regras e nomes</a></li>
+              <li><a class="vai" href="#fundacao-confianca"><b>Fundação</b>: confiança, para os dois lados</a></li>
+            </ol>
+          </td>
+          <td data-l="Regra de bolso">“Pra” só no WhatsApp e no app.</td>
+        </tr>
+        <tr>
+          <th scope="row">Peça institucional</th>
+          <td data-l="Abrir, na ordem">
+            <ol class="passos" role="list">
+              <li><a class="vai" href="#cores-bege"><b>Cores</b>: bege institucional</a></li>
+              <li><a class="vai" href="#logo"><b>Logo</b></a></li>
+              <li><a class="vai" href="#fundacao"><b>Fundação</b></a></li>
+            </ol>
+          </td>
+          <td data-l="Regra de bolso">O bege é o fundo recomendado, com logo e texto em navy.</td>
+        </tr>
+        <tr>
+          <th scope="row">Trabalho de fornecedor</th>
+          <td data-l="Abrir, na ordem">
+            <ol class="passos" role="list">
+              <li><a class="vai" href="#logo"><b>Logo</b></a></li>
+              <li><a class="vai" href="#cores"><b>Cores</b></a></li>
+              <li><a class="vai" href="#tipografia"><b>Tipografia</b></a></li>
+              <li><a class="vai" href="#arquivos"><b>Arquivos</b></a></li>
+              <li><a class="vai" href="#alertas"><b>Sinais de alerta</b></a></li>
+            </ol>
+          </td>
+          <td data-l="Regra de bolso">O logo sai sempre do arquivo.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="g dupla">
+      <header><h3>Por quem a peça fala</h3></header>
+      <table class="rotas quem">
+        <thead><tr><th scope="col">Com quem</th><th scope="col">Cor</th><th scope="col">Abrir</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span class="pele" aria-hidden="true"><i style="--c:#142444"></i></span>A empresa</th>
+            <td data-l="Cor">Navy é a cor da empresa.</td>
+            <td data-l="Abrir"><a class="vai" href="#voz-lados"><b>Voz</b>: empresa, no freela e na vaga fixa</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="pele" aria-hidden="true"><i style="--c:#EC4464"></i></span>O profissional</th>
+            <td data-l="Cor">Rosa é a cor do profissional. Em peça para ele, pode ser o campo, com logo e texto em branco. Sobre o rosa, o texto é sempre grande e pesado.</td>
+            <td data-l="Abrir"><a class="vai" href="#voz-lados"><b>Voz</b>: profissional</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="g uso-fecho">
+      <div><p class="corrido">Antes de a peça sair, passe pelos <a href="#alertas">sinais de alerta</a>.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- 2 · fundação -->
+<div class="w linha"></div>
 <section id="fundacao" data-sec>
   <div class="sec sec-abre">
     <div class="w">
@@ -678,7 +1034,7 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
         <p>A estaff é uma plataforma de empregabilidade da hospitalidade, para freela e vaga fixa. O setor reúne bares, restaurantes, hotéis e empresas de eventos. Toda peça parte do que está aqui.</p>
       </header>
 
-      <article class="g ficha">
+      <article class="g ficha" id="fundacao-proposito">
         <header><h3>Propósito</h3><p class="nota">Explica o porquê e fica fora de anúncio.</p></header>
         <div><p class="corrido">Na hospitalidade, a falta de organização na gestão de pessoas vira rotatividade, custo alto e pouca gente qualificada, e no fim quem sente é o cliente. A estaff existe para quebrar esse ciclo: a empresa pode contar com quem confirmou, e o profissional pode contar com o que foi combinado.</p></div>
       </article>
@@ -721,7 +1077,7 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
     </div>
   </div>
 
-  <div class="central">
+  <div class="central" id="fundacao-confianca">
     <div class="w g">
       <div class="col-a">
         <h3>Confiança, para os dois lados</h3>
@@ -735,6 +1091,294 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
         <div class="abaixo">
           <p>Liberdade fica logo abaixo da confiança, e vale para os dois lados. O profissional escolhe sabendo tudo antes e depois dá nota para a empresa. A empresa escolhe o profissional que quer.</p>
           <p>Nunca dizer “trabalhe quando quiser”, porque soa como promessa de trabalho.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- voz -->
+<section id="voz" class="vz" data-sec>
+  <div class="sec sec-abre">
+    <div class="w">
+      <header class="g sec-h">
+        <h2>Voz</h2>
+        <p>A estaff tem uma voz só, para a empresa e para o profissional. O que muda é o assunto, não o jeito de falar.</p>
+      </header>
+
+      <article class="g ficha" id="voz-persona">
+        <header><h3>Persona</h3><p class="nota">É quem fala em toda peça da estaff.</p></header>
+        <div><p class="frase">Um gerente experiente: calmo na pressão, resolve sem drama, conhece todo mundo pelo nome e respeita quem trabalha.</p></div>
+      </article>
+
+      <article class="g ficha" id="voz-regras">
+        <header><h3>Regras</h3></header>
+        <div>
+          <dl class="regras regras-largas regras-ficha">
+            <div><dt>Explica</dt><dd>A voz explica bem e é bem escrita.</dd></div>
+            <div><dt>Venda</dt><dd>Nada de linguagem de venda ou que tenta encantar.</dd></div>
+            <div><dt>Humor</dt><dd>Sem humor, sem emoji, sem ponto de exclamação.</dd></div>
+            <div><dt>A gente</dt><dd>“A gente” pode em qualquer lugar.</dd></div>
+            <div><dt>Pra e para</dt><dd>“Pra” só no WhatsApp e no app. No resto, “para”.</dd></div>
+            <div><dt>Nome da marca</dt><dd>estaff, sempre em minúsculas. No início de frase, Estaff.</dd></div>
+            <div><dt>estaff e eshows</dt><dd>Para o público, cada marca vive sozinha. Nada de nome, cor ou assinatura em comum.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="g ficha" id="voz-nomes">
+        <header><h3>Nomes</h3></header>
+        <div>
+          <table class="fontes nomes">
+            <thead><tr><th scope="col">O que nomeia</th><th scope="col">Nome</th><th scope="col">Como usar</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Quem contrata</th><td data-l="Nome"><b>empresa</b></td><td data-l="Como usar">Vale para bar, restaurante, hotel e empresa de eventos.</td></tr>
+              <tr><th scope="row">Quem trabalha</th><td data-l="Nome"><b>profissional</b></td><td data-l="Como usar">É o padrão, porque vale para o freela e para a vaga fixa.</td></tr>
+              <tr><th scope="row">A modalidade</th><td data-l="Nome"><b>freela</b></td><td data-l="Como usar">Nomeia a modalidade e vale na conversa direta.</td></tr>
+              <tr><th scope="row">O setor</th><td data-l="Nome"><b>hospitalidade</b></td><td data-l="Como usar">Bares, restaurantes, hotéis e empresas de eventos.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="fundo vz-lados" id="voz-lados">
+    <div class="w">
+      <div class="bloco-h"><h3>O que cada lado ouve</h3></div>
+      <div class="lados">
+        <article class="lado-f">
+          <header><span class="pele" aria-hidden="true"><i style="--c:#142444"></i></span><h4>Empresa, no freela</h4></header>
+          <div>
+            <p>Confiabilidade. O profissional aparece, e uma equipe da estaff acompanha as escalas todos os dias.</p>
+          </div>
+        </article>
+        <article class="lado-f">
+          <header><span class="pele" aria-hidden="true"><i style="--c:#142444"></i></span><h4>Empresa, na vaga fixa</h4></header>
+          <div>
+            <p>A empresa sabe quem está chamando antes da entrevista. O currículo de todo candidato chega resumido e comparado, com a compatibilidade explicada por escrito. Quem já trabalhou pela estaff chega com o histórico e a nota dos gestores.</p>
+            <dl class="receita">
+              <div><dt>Apoio</dt><dd>A base de profissionais e o preço: R$&nbsp;199 por vaga, taxa única, 30 dias no ar, sem mensalidade e sem comissão sobre o salário.</dd></div>
+              <div><dt>Limite</dt><dd>Nunca prometer histórico para todo candidato.</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="lado-f">
+          <header><span class="pele" aria-hidden="true"><i style="--c:#EC4464"></i></span><h4>Profissional</h4></header>
+          <div>
+            <p>Liberdade de escolher sabendo tudo antes: a empresa, a função, o horário e o valor. Pagamento garantido, sem atraso. Nota para a empresa depois do trabalho.</p>
+            <dl class="receita">
+              <div><dt>Limite</dt><dd>O tamanho da base não aparece para o profissional.</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec vz-fim">
+    <div class="w">
+      <article class="g ficha" id="voz-comparacao">
+        <header><h3>Comparação</h3></header>
+        <div><p class="corrido">A estaff não cita concorrente. Quando contrasta, é com o improviso: a vaga solta, sem saber quem vem. Nada de “contra o grupo de WhatsApp”.</p></div>
+      </article>
+
+      <article class="g ficha" id="voz-escala">
+        <header><h3>Fim da escala 6x1</h3><p class="nota num">Vale a partir de 16 de dezembro&nbsp;de&nbsp;2026.</p></header>
+        <div><p class="corrido">Ajuda prática, sem opinar sobre a lei: mostrar como cobrir as folgas novas com freela e fixo, dentro da lei. A marca não apoia nem ataca a mudança e não entra na pauta da contratação por hora.</p></div>
+      </article>
+
+      <article class="g ficha" id="voz-assinatura">
+        <header><h3>Assinatura</h3></header>
+        <div>
+          <p class="frase">Conectando quem faz a hospitalidade acontecer</p>
+          <p class="corrido">É a assinatura da estaff, a mesma da página inicial do site. A confiança fica na mensagem e nos números, e não na assinatura.</p>
+        </div>
+      </article>
+
+      <div class="g dupla" id="voz-numeros">
+        <header>
+          <h3>Números</h3>
+          <p>Todo número da base vai com a régua dita. Número novo só entra depois de conferido na base da estaff.</p>
+          <p class="nota">Base da estaff em 14 de dezembro de 2026.</p>
+        </header>
+        <div>
+          <table class="fontes ditos" aria-label="Números da estaff">
+            <thead><tr><th scope="col">Número</th><th scope="col">Como dizer</th><th scope="col">Régua e uso</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" class="num">96 em 100</th><td data-l="Como dizer">Dos profissionais que seguem confirmados na hora do turno, 96 em cada 100 fazem check-in.</td><td data-l="Régua e uso">Quando o assunto é falta sem aviso.</td></tr>
+              <tr><th scope="row" class="num">9 em 10</th><td data-l="Como dizer">9 em cada 10 profissionais confirmados aparecem.</td><td data-l="Régua e uso">Quando a frase diz que o profissional aparece.</td></tr>
+              <tr><th scope="row" class="num">1,6 milhão</th><td data-l="Como dizer">1,6 milhão de profissionais cadastrados.</td><td data-l="Régua e uso">Sempre com “cadastrados”, e só na comunicação com a empresa.</td></tr>
+              <tr><th scope="row" class="num">1,1 milhão</th><td data-l="Como dizer">1,1 milhão de trabalhos realizados pela plataforma.</td><td data-l="Régua e uso">Trabalhos realizados pela plataforma.</td></tr>
+              <tr><th scope="row" class="num">4,9</th><td data-l="Como dizer">Nota média 4,9, de 1 a 5.</td><td data-l="Régua e uso">É a nota que os gestores dão aos profissionais.</td></tr>
+              <tr><th scope="row" class="num">Mais de 1.700</th><td data-l="Como dizer">Mais de 1.700 empresas.</td><td data-l="Régua e uso">Empresas com pelo menos um trabalho realizado.</td></tr>
+              <tr><th scope="row" class="num">Mais de 44 mil</th><td data-l="Como dizer">Mais de 44 mil profissionais com mais de um trabalho.</td><td data-l="Régua e uso">Conta quem fez mais de um trabalho.</td></tr>
+              <tr><th scope="row" class="num">Mais de 100</th><td data-l="Como dizer">Mais de 100 funções.</td><td data-l="Régua e uso">Funções que já tiveram trabalho.</td></tr>
+            </tbody>
+          </table>
+          <p class="nota">Número de fora da estaff vai com a fonte ao lado.</p>
+          <table class="fontes ditos" aria-label="Números do setor">
+            <thead><tr><th scope="col">Número</th><th scope="col">Como dizer</th><th scope="col">Fonte</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" class="num">77,6%</th><td data-l="Como dizer">A rotatividade em bares e restaurantes no Brasil foi de 77,6% em 2023.</td><td data-l="Fonte">ANR com Future Tank, dados do Caged</td></tr>
+              <tr><th scope="row" class="num">93%</th><td data-l="Como dizer">93% dos empresários de bares e restaurantes contratam pessoas sem experiência.</td><td data-l="Fonte">Abrasel, 2023, 2.615 empresários</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- logo -->
+<div class="w linha"></div>
+<section id="logo" class="lg" data-sec>
+  <div class="sec">
+    <div class="w">
+      <header class="g sec-h">
+        <h2>Logo</h2>
+        <p>O logo é a palavra estaff, em minúsculas. Ele sai sempre do arquivo, e o que muda é só a cor.</p>
+      </header>
+
+      <div class="bloco-h" id="logo-versoes"><h3>Versões de cor</h3><p class="nota">Três cores de logo. Cada fundo pede uma.</p></div>
+
+      <article class="g ficha ficha-alto">
+        <header>
+          <h4>Navy</h4>
+          <p class="nota num">#142444</p>
+          <button class="chip" type="button" data-baixar="navy" data-hex="#142444" aria-label="Baixar o logo navy em SVG"><svg class="ic" aria-hidden="true"><use href="#i-baixar"/></svg>Baixar em SVG</button>
+        </header>
+        <div class="fundos">
+          <figure class="fd">
+            <div class="campo" style="--f:#142444" role="img" aria-label="Logo da estaff em navy, sobre branco e sobre fundo claro."><span style="--b:#FFFFFF"><svg viewBox="34 34 560 163.5" fill="currentColor" aria-hidden="true"><path d="M119.415 79.4518C127.573 83.0746 134.313 88.8078 139.633 96.6162C144.422 103.51 147.543 111.494 148.962 120.569C149.778 125.88 150.133 133.583 149.955 143.572H64.789C65.2501 155.214 69.3293 163.375 77.0266 168.053C81.7088 170.972 87.3132 172.414 93.8754 172.414C100.828 172.414 106.503 170.655 110.866 167.103C113.243 165.204 115.335 162.53 117.144 159.119H148.359C147.543 166.013 143.748 172.977 137.008 180.082C126.544 191.372 111.859 197 93.0241 197C77.4523 197 63.7248 192.252 51.842 182.72C39.9592 173.223 34 157.747 34 136.291C34 116.208 39.3562 100.802 50.1039 90.0741C60.8517 79.3463 74.7919 74 91.9245 74C102.105 74.0352 111.256 75.829 119.415 79.4518ZM73.6923 105.656C69.3648 110.088 66.669 116.067 65.5339 123.594H118.209C117.641 115.539 114.945 109.454 110.05 105.269C105.191 101.118 99.1252 99.008 91.9245 99.008C84.0854 99.0431 78.0198 101.224 73.6923 105.656Z"/><path d="M186.018 156.129C186.656 161.501 188.076 165.328 190.241 167.611C194.038 171.649 201.101 173.65 211.392 173.65C217.426 173.65 222.217 172.772 225.801 170.981C229.35 169.226 231.124 166.557 231.124 163.011C231.124 159.605 229.705 157.042 226.83 155.251C223.955 153.495 213.309 150.44 194.819 146.122C181.511 142.856 172.141 138.783 166.711 133.902C161.282 129.092 158.549 122.14 158.549 113.081C158.549 102.406 162.808 93.2067 171.29 85.517C179.772 77.8273 191.731 74 207.169 74C221.791 74 233.715 76.8792 242.942 82.6377C252.17 88.3962 257.457 98.3683 258.806 112.519H228.214C227.788 108.621 226.688 105.531 224.878 103.284C221.507 99.1758 215.758 97.1393 207.666 97.1393C200.994 97.1393 196.238 98.1576 193.399 100.229C190.56 102.266 189.141 104.689 189.141 107.462C189.141 110.939 190.631 113.432 193.648 115.012C196.664 116.627 207.311 119.436 225.588 123.404C237.761 126.248 246.917 130.531 252.986 136.255C258.983 142.048 262 149.317 262 158.025C262 169.507 257.67 178.847 249.046 186.115C240.422 193.383 227.043 197 208.979 197C190.56 197 176.932 193.173 168.167 185.483C159.401 177.793 155 167.997 155 156.129H186.018Z"/><path d="M269 100.701V78.7924H285.18V46H315.182V78.7924H334V100.701H315.182V162.861C315.182 167.678 315.78 170.675 316.976 171.888C318.172 173.066 321.865 173.673 328.056 173.673C328.97 173.673 329.955 173.672 330.975 173.601C331.995 173.565 333.015 173.53 334 173.423V196.402L319.649 196.938C305.334 197.437 295.521 194.939 290.28 189.373C286.868 185.84 285.18 180.417 285.18 173.066V100.666H269V100.701Z"/><path d="M396.387 122.743C402.064 122.035 406.144 121.15 408.592 120.053C412.992 118.212 415.191 115.31 415.191 111.381C415.191 106.603 413.488 103.311 410.118 101.47C406.747 99.63 401.78 98.7452 395.287 98.7452C387.978 98.7452 382.762 100.515 379.746 104.09C377.582 106.744 376.127 110.284 375.382 114.779H345.862C346.501 104.585 349.374 96.1968 354.484 89.6134C362.609 79.349 376.553 74.2168 396.316 74.2168C409.16 74.2168 420.585 76.7652 430.59 81.8266C440.596 86.888 445.563 96.4445 445.563 110.496V164.013C445.563 167.729 445.634 172.224 445.776 177.498C445.989 181.497 446.592 184.223 447.585 185.639C448.579 187.054 450.105 188.258 452.092 189.178V197H418.81C417.888 194.629 417.249 189.107 416.894 187.019C416.54 184.966 416.256 182.595 416.043 179.94C411.785 184.506 406.889 188.399 401.354 191.62C394.719 195.407 387.233 197.283 378.895 197.283C368.25 197.283 359.451 194.275 352.497 188.222C345.543 182.17 342.065 173.64 342.065 162.597C342.065 148.262 347.636 137.856 358.812 131.45C364.95 127.946 373.963 125.468 385.849 123.946L396.387 122.743ZM415.085 136.971C413.133 138.175 411.147 139.166 409.16 139.909C407.173 140.652 404.441 141.36 400.964 141.997L394.009 143.271C387.481 144.404 382.797 145.82 379.959 147.448C375.134 150.244 372.721 154.562 372.721 160.402C372.721 165.605 374.176 169.393 377.121 171.693C380.065 174.029 383.649 175.162 387.871 175.162C394.541 175.162 400.715 173.251 406.357 169.393C411.998 165.535 414.907 158.526 415.12 148.297V136.971H415.085Z"/><path d="M516.864 34.1447C518.411 34.2533 520.555 34.4344 523.227 34.6515V60.0626C521.539 59.8454 518.657 59.6644 514.685 59.5558C510.677 59.4472 507.9 60.3521 506.389 62.3068C504.877 64.2615 504.104 66.3611 504.104 68.714C504.104 71.0668 504.104 74.3971 504.104 78.777H524V100.785H504.104V197H474.014V100.785H457V78.777H473.592V71.103C473.592 58.3251 475.666 49.529 479.849 44.7146C484.243 37.5474 494.824 34 511.626 34C513.56 34 515.317 34.0361 516.864 34.1447Z"/><path d="M586.758 34.1447C588.327 34.2533 590.504 34.4344 593.215 34.6515V60.0626C591.503 59.8454 588.577 59.6644 584.546 59.5558C580.478 59.4472 577.66 60.3521 576.126 62.3068C574.592 64.2615 573.807 66.3611 573.807 68.714C573.807 71.0668 573.807 74.3971 573.807 78.777H594V100.785H573.807V197H543.268V100.785H526V78.777H542.84V71.103C542.84 58.3251 544.944 49.529 549.19 44.7146C553.649 37.5474 564.388 34 581.442 34C583.44 34 585.188 34.0361 586.758 34.1447Z"/></svg></span><span style="--b:#F8F8F8"><svg viewBox="34 34 560 163.5" fill="currentColor" aria-hidden="true"><path d="M119.415 79.4518C127.573 83.0746 134.313 88.8078 139.633 96.6162C144.422 103.51 147.543 111.494 148.962 120.569C149.778 125.88 150.133 133.583 149.955 143.572H64.789C65.2501 155.214 69.3293 163.375 77.0266 168.053C81.7088 170.972 87.3132 172.414 93.8754 172.414C100.828 172.414 106.503 170.655 110.866 167.103C113.243 165.204 115.335 162.53 117.144 159.119H148.359C147.543 166.013 143.748 172.977 137.008 180.082C126.544 191.372 111.859 197 93.0241 197C77.4523 197 63.7248 192.252 51.842 182.72C39.9592 173.223 34 157.747 34 136.291C34 116.208 39.3562 100.802 50.1039 90.0741C60.8517 79.3463 74.7919 74 91.9245 74C102.105 74.0352 111.256 75.829 119.415 79.4518ZM73.6923 105.656C69.3648 110.088 66.669 116.067 65.5339 123.594H118.209C117.641 115.539 114.945 109.454 110.05 105.269C105.191 101.118 99.1252 99.008 91.9245 99.008C84.0854 99.0431 78.0198 101.224 73.6923 105.656Z"/><path d="M186.018 156.129C186.656 161.501 188.076 165.328 190.241 167.611C194.038 171.649 201.101 173.65 211.392 173.65C217.426 173.65 222.217 172.772 225.801 170.981C229.35 169.226 231.124 166.557 231.124 163.011C231.124 159.605 229.705 157.042 226.83 155.251C223.955 153.495 213.309 150.44 194.819 146.122C181.511 142.856 172.141 138.783 166.711 133.902C161.282 129.092 158.549 122.14 158.549 113.081C158.549 102.406 162.808 93.2067 171.29 85.517C179.772 77.8273 191.731 74 207.169 74C221.791 74 233.715 76.8792 242.942 82.6377C252.17 88.3962 257.457 98.3683 258.806 112.519H228.214C227.788 108.621 226.688 105.531 224.878 103.284C221.507 99.1758 215.758 97.1393 207.666 97.1393C200.994 97.1393 196.238 98.1576 193.399 100.229C190.56 102.266 189.141 104.689 189.141 107.462C189.141 110.939 190.631 113.432 193.648 115.012C196.664 116.627 207.311 119.436 225.588 123.404C237.761 126.248 246.917 130.531 252.986 136.255C258.983 142.048 262 149.317 262 158.025C262 169.507 257.67 178.847 249.046 186.115C240.422 193.383 227.043 197 208.979 197C190.56 197 176.932 193.173 168.167 185.483C159.401 177.793 155 167.997 155 156.129H186.018Z"/><path d="M269 100.701V78.7924H285.18V46H315.182V78.7924H334V100.701H315.182V162.861C315.182 167.678 315.78 170.675 316.976 171.888C318.172 173.066 321.865 173.673 328.056 173.673C328.97 173.673 329.955 173.672 330.975 173.601C331.995 173.565 333.015 173.53 334 173.423V196.402L319.649 196.938C305.334 197.437 295.521 194.939 290.28 189.373C286.868 185.84 285.18 180.417 285.18 173.066V100.666H269V100.701Z"/><path d="M396.387 122.743C402.064 122.035 406.144 121.15 408.592 120.053C412.992 118.212 415.191 115.31 415.191 111.381C415.191 106.603 413.488 103.311 410.118 101.47C406.747 99.63 401.78 98.7452 395.287 98.7452C387.978 98.7452 382.762 100.515 379.746 104.09C377.582 106.744 376.127 110.284 375.382 114.779H345.862C346.501 104.585 349.374 96.1968 354.484 89.6134C362.609 79.349 376.553 74.2168 396.316 74.2168C409.16 74.2168 420.585 76.7652 430.59 81.8266C440.596 86.888 445.563 96.4445 445.563 110.496V164.013C445.563 167.729 445.634 172.224 445.776 177.498C445.989 181.497 446.592 184.223 447.585 185.639C448.579 187.054 450.105 188.258 452.092 189.178V197H418.81C417.888 194.629 417.249 189.107 416.894 187.019C416.54 184.966 416.256 182.595 416.043 179.94C411.785 184.506 406.889 188.399 401.354 191.62C394.719 195.407 387.233 197.283 378.895 197.283C368.25 197.283 359.451 194.275 352.497 188.222C345.543 182.17 342.065 173.64 342.065 162.597C342.065 148.262 347.636 137.856 358.812 131.45C364.95 127.946 373.963 125.468 385.849 123.946L396.387 122.743ZM415.085 136.971C413.133 138.175 411.147 139.166 409.16 139.909C407.173 140.652 404.441 141.36 400.964 141.997L394.009 143.271C387.481 144.404 382.797 145.82 379.959 147.448C375.134 150.244 372.721 154.562 372.721 160.402C372.721 165.605 374.176 169.393 377.121 171.693C380.065 174.029 383.649 175.162 387.871 175.162C394.541 175.162 400.715 173.251 406.357 169.393C411.998 165.535 414.907 158.526 415.12 148.297V136.971H415.085Z"/><path d="M516.864 34.1447C518.411 34.2533 520.555 34.4344 523.227 34.6515V60.0626C521.539 59.8454 518.657 59.6644 514.685 59.5558C510.677 59.4472 507.9 60.3521 506.389 62.3068C504.877 64.2615 504.104 66.3611 504.104 68.714C504.104 71.0668 504.104 74.3971 504.104 78.777H524V100.785H504.104V197H474.014V100.785H457V78.777H473.592V71.103C473.592 58.3251 475.666 49.529 479.849 44.7146C484.243 37.5474 494.824 34 511.626 34C513.56 34 515.317 34.0361 516.864 34.1447Z"/><path d="M586.758 34.1447C588.327 34.2533 590.504 34.4344 593.215 34.6515V60.0626C591.503 59.8454 588.577 59.6644 584.546 59.5558C580.478 59.4472 577.66 60.3521 576.126 62.3068C574.592 64.2615 573.807 66.3611 573.807 68.714C573.807 71.0668 573.807 74.3971 573.807 78.777H594V100.785H573.807V197H543.268V100.785H526V78.777H542.84V71.103C542.84 58.3251 544.944 49.529 549.19 44.7146C553.649 37.5474 564.388 34 581.442 34C583.44 34 585.188 34.0361 586.758 34.1447Z"/></svg></span></div>
+            <figcaption><div class="fd-n"><b>Sobre branco e fundo claro</b><span class="num">#FFFFFF e #F8F8F8</span></div><p>A versão principal: documento, site, portal do cliente e peça de fundo claro.</p></figcaption>
+          </figure>
+          <figure class="fd">
+            <div class="campo" style="--f:#142444" role="img" aria-label="Logo da estaff em navy, sobre bege."><span style="--b:#ECD4A4"><svg viewBox="34 34 560 163.5" fill="currentColor" aria-hidden="true"><path d="M119.415 79.4518C127.573 83.0746 134.313 88.8078 139.633 96.6162C144.422 103.51 147.543 111.494 148.962 120.569C149.778 125.88 150.133 133.583 149.955 143.572H64.789C65.2501 155.214 69.3293 163.375 77.0266 168.053C81.7088 170.972 87.3132 172.414 93.8754 172.414C100.828 172.414 106.503 170.655 110.866 167.103C113.243 165.204 115.335 162.53 117.144 159.119H148.359C147.543 166.013 143.748 172.977 137.008 180.082C126.544 191.372 111.859 197 93.0241 197C77.4523 197 63.7248 192.252 51.842 182.72C39.9592 173.223 34 157.747 34 136.291C34 116.208 39.3562 100.802 50.1039 90.0741C60.8517 79.3463 74.7919 74 91.9245 74C102.105 74.0352 111.256 75.829 119.415 79.4518ZM73.6923 105.656C69.3648 110.088 66.669 116.067 65.5339 123.594H118.209C117.641 115.539 114.945 109.454 110.05 105.269C105.191 101.118 99.1252 99.008 91.9245 99.008C84.0854 99.0431 78.0198 101.224 73.6923 105.656Z"/><path d="M186.018 156.129C186.656 161.501 188.076 165.328 190.241 167.611C194.038 171.649 201.101 173.65 211.392 173.65C217.426 173.65 222.217 172.772 225.801 170.981C229.35 169.226 231.124 166.557 231.124 163.011C231.124 159.605 229.705 157.042 226.83 155.251C223.955 153.495 213.309 150.44 194.819 146.122C181.511 142.856 172.141 138.783 166.711 133.902C161.282 129.092 158.549 122.14 158.549 113.081C158.549 102.406 162.808 93.2067 171.29 85.517C179.772 77.8273 191.731 74 207.169 74C221.791 74 233.715 76.8792 242.942 82.6377C252.17 88.3962 257.457 98.3683 258.806 112.519H228.214C227.788 108.621 226.688 105.531 224.878 103.284C221.507 99.1758 215.758 97.1393 207.666 97.1393C200.994 97.1393 196.238 98.1576 193.399 100.229C190.56 102.266 189.141 104.689 189.141 107.462C189.141 110.939 190.631 113.432 193.648 115.012C196.664 116.627 207.311 119.436 225.588 123.404C237.761 126.248 246.917 130.531 252.986 136.255C258.983 142.048 262 149.317 262 158.025C262 169.507 257.67 178.847 249.046 186.115C240.422 193.383 227.043 197 208.979 197C190.56 197 176.932 193.173 168.167 185.483C159.401 177.793 155 167.997 155 156.129H186.018Z"/><path d="M269 100.701V78.7924H285.18V46H315.182V78.7924H334V100.701H315.182V162.861C315.182 167.678 315.78 170.675 316.976 171.888C318.172 173.066 321.865 173.673 328.056 173.673C328.97 173.673 329.955 173.672 330.975 173.601C331.995 173.565 333.015 173.53 334 173.423V196.402L319.649 196.938C305.334 197.437 295.521 194.939 290.28 189.373C286.868 185.84 285.18 180.417 285.18 173.066V100.666H269V100.701Z"/><path d="M396.387 122.743C402.064 122.035 406.144 121.15 408.592 120.053C412.992 118.212 415.191 115.31 415.191 111.381C415.191 106.603 413.488 103.311 410.118 101.47C406.747 99.63 401.78 98.7452 395.287 98.7452C387.978 98.7452 382.762 100.515 379.746 104.09C377.582 106.744 376.127 110.284 375.382 114.779H345.862C346.501 104.585 349.374 96.1968 354.484 89.6134C362.609 79.349 376.553 74.2168 396.316 74.2168C409.16 74.2168 420.585 76.7652 430.59 81.8266C440.596 86.888 445.563 96.4445 445.563 110.496V164.013C445.563 167.729 445.634 172.224 445.776 177.498C445.989 181.497 446.592 184.223 447.585 185.639C448.579 187.054 450.105 188.258 452.092 189.178V197H418.81C417.888 194.629 417.249 189.107 416.894 187.019C416.54 184.966 416.256 182.595 416.043 179.94C411.785 184.506 406.889 188.399 401.354 191.62C394.719 195.407 387.233 197.283 378.895 197.283C368.25 197.283 359.451 194.275 352.497 188.222C345.543 182.17 342.065 173.64 342.065 162.597C342.065 148.262 347.636 137.856 358.812 131.45C364.95 127.946 373.963 125.468 385.849 123.946L396.387 122.743ZM415.085 136.971C413.133 138.175 411.147 139.166 409.16 139.909C407.173 140.652 404.441 141.36 400.964 141.997L394.009 143.271C387.481 144.404 382.797 145.82 379.959 147.448C375.134 150.244 372.721 154.562 372.721 160.402C372.721 165.605 374.176 169.393 377.121 171.693C380.065 174.029 383.649 175.162 387.871 175.162C394.541 175.162 400.715 173.251 406.357 169.393C411.998 165.535 414.907 158.526 415.12 148.297V136.971H415.085Z"/><path d="M516.864 34.1447C518.411 34.2533 520.555 34.4344 523.227 34.6515V60.0626C521.539 59.8454 518.657 59.6644 514.685 59.5558C510.677 59.4472 507.9 60.3521 506.389 62.3068C504.877 64.2615 504.104 66.3611 504.104 68.714C504.104 71.0668 504.104 74.3971 504.104 78.777H524V100.785H504.104V197H474.014V100.785H457V78.777H473.592V71.103C473.592 58.3251 475.666 49.529 479.849 44.7146C484.243 37.5474 494.824 34 511.626 34C513.56 34 515.317 34.0361 516.864 34.1447Z"/><path d="M586.758 34.1447C588.327 34.2533 590.504 34.4344 593.215 34.6515V60.0626C591.503 59.8454 588.577 59.6644 584.546 59.5558C580.478 59.4472 577.66 60.3521 576.126 62.3068C574.592 64.2615 573.807 66.3611 573.807 68.714C573.807 71.0668 573.807 74.3971 573.807 78.777H594V100.785H573.807V197H543.268V100.785H526V78.777H542.84V71.103C542.84 58.3251 544.944 49.529 549.19 44.7146C553.649 37.5474 564.388 34 581.442 34C583.44 34 585.188 34.0361 586.758 34.1447Z"/></svg></span></div>
+            <figcaption><div class="fd-n"><b>Sobre bege</b><span class="num">#ECD4A4</span></div><p>A versão recomendada para peça institucional.</p></figcaption>
+          </figure>
+          <figure class="fd">
+            <div class="campo" style="--f:#142444" role="img" aria-label="Logo da estaff em navy, sobre creme."><span style="--b:#F6EFDE"><svg viewBox="34 34 560 163.5" fill="currentColor" aria-hidden="true"><path d="M119.415 79.4518C127.573 83.0746 134.313 88.8078 139.633 96.6162C144.422 103.51 147.543 111.494 148.962 120.569C149.778 125.88 150.133 133.583 149.955 143.572H64.789C65.2501 155.214 69.3293 163.375 77.0266 168.053C81.7088 170.972 87.3132 172.414 93.8754 172.414C100.828 172.414 106.503 170.655 110.866 167.103C113.243 165.204 115.335 162.53 117.144 159.119H148.359C147.543 166.013 143.748 172.977 137.008 180.082C126.544 191.372 111.859 197 93.0241 197C77.4523 197 63.7248 192.252 51.842 182.72C39.9592 173.223 34 157.747 34 136.291C34 116.208 39.3562 100.802 50.1039 90.0741C60.8517 79.3463 74.7919 74 91.9245 74C102.105 74.0352 111.256 75.829 119.415 79.4518ZM73.6923 105.656C69.3648 110.088 66.669 116.067 65.5339 123.594H118.209C117.641 115.539 114.945 109.454 110.05 105.269C105.191 101.118 99.1252 99.008 91.9245 99.008C84.0854 99.0431 78.0198 101.224 73.6923 105.656Z"/><path d="M186.018 156.129C186.656 161.501 188.076 165.328 190.241 167.611C194.038 171.649 201.101 173.65 211.392 173.65C217.426 173.65 222.217 172.772 225.801 170.981C229.35 169.226 231.124 166.557 231.124 163.011C231.124 159.605 229.705 157.042 226.83 155.251C223.955 153.495 213.309 150.44 194.819 146.122C181.511 142.856 172.141 138.783 166.711 133.902C161.282 129.092 158.549 122.14 158.549 113.081C158.549 102.406 162.808 93.2067 171.29 85.517C179.772 77.8273 191.731 74 207.169 74C221.791 74 233.715 76.8792 242.942 82.6377C252.17 88.3962 257.457 98.3683 258.806 112.519H228.214C227.788 108.621 226.688 105.531 224.878 103.284C221.507 99.1758 215.758 97.1393 207.666 97.1393C200.994 97.1393 196.238 98.1576 193.399 100.229C190.56 102.266 189.141 104.689 189.141 107.462C189.141 110.939 190.631 113.432 193.648 115.012C196.664 116.627 207.311 119.436 225.588 123.404C237.761 126.248 246.917 130.531 252.986 136.255C258.983 142.048 262 149.317 262 158.025C262 169.507 257.67 178.847 249.046 186.115C240.422 193.383 227.043 197 208.979 197C190.56 197 176.932 193.173 168.167 185.483C159.401 177.793 155 167.997 155 156.129H186.018Z"/><path d="M269 100.701V78.7924H285.18V46H315.182V78.7924H334V100.701H315.182V162.861C315.182 167.678 315.78 170.675 316.976 171.888C318.172 173.066 321.865 173.673 328.056 173.673C328.97 173.673 329.955 173.672 330.975 173.601C331.995 173.565 333.015 173.53 334 173.423V196.402L319.649 196.938C305.334 197.437 295.521 194.939 290.28 189.373C286.868 185.84 285.18 180.417 285.18 173.066V100.666H269V100.701Z"/><path d="M396.387 122.743C402.064 122.035 406.144 121.15 408.592 120.053C412.992 118.212 415.191 115.31 415.191 111.381C415.191 106.603 413.488 103.311 410.118 101.47C406.747 99.63 401.78 98.7452 395.287 98.7452C387.978 98.7452 382.762 100.515 379.746 104.09C377.582 106.744 376.127 110.284 375.382 114.779H345.862C346.501 104.585 349.374 96.1968 354.484 89.6134C362.609 79.349 376.553 74.2168 396.316 74.2168C409.16 74.2168 420.585 76.7652 430.59 81.8266C440.596 86.888 445.563 96.4445 445.563 110.496V164.013C445.563 167.729 445.634 172.224 445.776 177.498C445.989 181.497 446.592 184.223 447.585 185.639C448.579 187.054 450.105 188.258 452.092 189.178V197H418.81C417.888 194.629 417.249 189.107 416.894 187.019C416.54 184.966 416.256 182.595 416.043 179.94C411.785 184.506 406.889 188.399 401.354 191.62C394.719 195.407 387.233 197.283 378.895 197.283C368.25 197.283 359.451 194.275 352.497 188.222C345.543 182.17 342.065 173.64 342.065 162.597C342.065 148.262 347.636 137.856 358.812 131.45C364.95 127.946 373.963 125.468 385.849 123.946L396.387 122.743ZM415.085 136.971C413.133 138.175 411.147 139.166 409.16 139.909C407.173 140.652 404.441 141.36 400.964 141.997L394.009 143.271C387.481 144.404 382.797 145.82 379.959 147.448C375.134 150.244 372.721 154.562 372.721 160.402C372.721 165.605 374.176 169.393 377.121 171.693C380.065 174.029 383.649 175.162 387.871 175.162C394.541 175.162 400.715 173.251 406.357 169.393C411.998 165.535 414.907 158.526 415.12 148.297V136.971H415.085Z"/><path d="M516.864 34.1447C518.411 34.2533 520.555 34.4344 523.227 34.6515V60.0626C521.539 59.8454 518.657 59.6644 514.685 59.5558C510.677 59.4472 507.9 60.3521 506.389 62.3068C504.877 64.2615 504.104 66.3611 504.104 68.714C504.104 71.0668 504.104 74.3971 504.104 78.777H524V100.785H504.104V197H474.014V100.785H457V78.777H473.592V71.103C473.592 58.3251 475.666 49.529 479.849 44.7146C484.243 37.5474 494.824 34 511.626 34C513.56 34 515.317 34.0361 516.864 34.1447Z"/><path d="M586.758 34.1447C588.327 34.2533 590.504 34.4344 593.215 34.6515V60.0626C591.503 59.8454 588.577 59.6644 584.546 59.5558C580.478 59.4472 577.66 60.3521 576.126 62.3068C574.592 64.2615 573.807 66.3611 573.807 68.714C573.807 71.0668 573.807 74.3971 573.807 78.777H594V100.785H573.807V197H543.268V100.785H526V78.777H542.84V71.103C542.84 58.3251 544.944 49.529 549.19 44.7146C553.649 37.5474 564.388 34 581.442 34C583.44 34 585.188 34.0361 586.758 34.1447Z"/></svg></span></div>
+            <figcaption><div class="fd-n"><b>Sobre creme</b><span class="num">#F6EFDE</span></div><p>No alto dos slides de apresentação.</p></figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="g ficha ficha-alto">
+        <header>
+          <h4>Bege</h4>
+          <p class="nota num">#ECD4A4</p>
+          <button class="chip" type="button" data-baixar="bege" data-hex="#ECD4A4" aria-label="Baixar o logo bege em SVG"><svg class="ic" aria-hidden="true"><use href="#i-baixar"/></svg>Baixar em SVG</button>
+        </header>
+        <div class="fundos">
+          <figure class="fd">
+            <div class="campo" style="--f:#ECD4A4" role="img" aria-label="Logo da estaff em bege, sobre navy e sobre navy profundo."><span style="--b:#142444"><svg viewBox="34 34 560 163.5" fill="currentColor" aria-hidden="true"><path d="M119.415 79.4518C127.573 83.0746 134.313 88.8078 139.633 96.6162C144.422 103.51 147.543 111.494 148.962 120.569C149.778 125.88 150.133 133.583 149.955 143.572H64.789C65.2501 155.214 69.3293 163.375 77.0266 168.053C81.7088 170.972 87.3132 172.414 93.8754 172.414C100.828 172.414 106.503 170.655 110.866 167.103C113.243 165.204 115.335 162.53 117.144 159.119H148.359C147.543 166.013 143.748 172.977 137.008 180.082C126.544 191.372 111.859 197 93.0241 197C77.4523 197 63.7248 192.252 51.842 182.72C39.9592 173.223 34 157.747 34 136.291C34 116.208 39.3562 100.802 50.1039 90.0741C60.8517 79.3463 74.7919 74 91.9245 74C102.105 74.0352 111.256 75.829 119.415 79.4518ZM73.6923 105.656C69.3648 110.088 66.669 116.067 65.5339 123.594H118.209C117.641 115.539 114.945 109.454 110.05 105.269C105.191 101.118 99.1252 99.008 91.9245 99.008C84.0854 99.0431 78.0198 101.224 73.6923 105.656Z"/><path d="M186.018 156.129C186.656 161.501 188.076 165.328 190.241 167.611C194.038 171.649 201.101 173.65 211.392 173.65C217.426 173.65 222.217 172.772 225.801 170.981C229.35 169.226 231.124 166.557 231.124 163.011C231.124 159.605 229.705 157.042 226.83 155.251C223.955 153.495 213.309 150.44 194.819 146.122C181.511 142.856 172.141 138.783 166.711 133.902C161.282 129.092 158.549 122.14 158.549 113.081C158.549 102.406 162.808 93.2067 171.29 85.517C179.772 77.8273 191.731 74 207.169 74C221.791 74 233.715 76.8792 242.942 82.6377C252.17 88.3962 257.457 98.3683 258.806 112.519H228.214C227.788 108.621 226.688 105.531 224.878 103.284C221.507 99.1758 215.758 97.1393 207.666 97.1393C200.994 97.1393 196.238 98.1576 193.399 100.229C190.56 102.266 189.141 104.689 189.141 107.462C189.141 110.939 190.631 113.432 193.648 115.012C196.664 116.627 207.311 119.436 225.588 123.404C237.761 126.248 246.917 130.531 252.986 136.255C258.983 142.048 262 149.317 262 158.025C262 169.507 257.67 178.847 249.046 186.115C240.422 193.383 227.043 197 208.979 197C190.56 197 176.932 193.173 168.167 185.483C159.401 177.793 155 167.997 155 156.129H186.018Z"/><path d="M269 100.701V78.7924H285.18V46H315.182V78.7924H334V100.701H315.182V162.861C315.182 167.678 315.78 170.675 316.976 171.888C318.172 173.066 321.865 173.673 328.056 173.673C328.97 173.673 329.955 173.672 330.975 173.601C331.995 173.565 333.015 173.53 334 173.423V196.402L319.649 196.938C305.334 197.437 295.521 194.939 290.28 189.373C286.868 185.84 285.18 180.417 285.18 173.066V100.666H269V100.701Z"/><path d="M396.387 122.743C402.064 122.035 406.144 121.15 408.592 120.053C412.992 118.212 415.191 115.31 415.191 111.381C415.191 106.603 413.488 103.311 410.118 101.47C406.747 99.63 401.78 98.7452 395.287 98.7452C387.978 98.7452 382.762 100.515 379.746 104.09C377.582 106.744 376.127 110.284 375.382 114.779H345.862C346.501 104.585 349.374 96.1968 354.484 89.6134C362.609 79.349 376.553 74.2168 396.316 74.2168C409.16 74.2168 420.585 76.7652 430.59 81.8266C440.596 86.888 445.563 96.4445 445.563 110.496V164.013C445.563 167.729 445.634 172.224 445.776 177.498C445.989 181.497 446.592 184.223 447.585 185.639C448.579 187.054 450.105 188.258 452.092 189.178V197H418.81C417.888 194.629 417.249 189.107 416.894 187.019C416.54 184.966 416.256 182.595 416.043 179.94C411.785 184.506 406.889 188.399 401.354 191.62C394.719 195.407 387.233 197.283 378.895 197.283C368.25 197.283 359.451 194.275 352.497 188.222C345.543 182.17 342.065 173.64 342.065 162.597C342.065 148.262 347.636 137.856 358.812 131.45C364.95 127.946 373.963 125.468 385.849 123.946L396.387 122.743ZM415.085 136.971C413.133 138.175 411.147 139.166 409.16 139.909C407.173 140.652 404.441 141.36 400.964 141.997L394.009 143.271C387.481 144.404 382.797 145.82 379.959 147.448C375.134 150.244 372.721 154.562 372.721 160.402C372.721 165.605 374.176 169.393 377.121 171.693C380.065 174.029 383.649 175.162 387.871 175.162C394.541 175.162 400.715 173.251 406.357 169.393C411.998 165.535 414.907 158.526 415.12 148.297V136.971H415.085Z"/><path d="M516.864 34.1447C518.411 34.2533 520.555 34.4344 523.227 34.6515V60.0626C521.539 59.8454 518.657 59.6644 514.685 59.5558C510.677 59.4472 507.9 60.3521 506.389 62.3068C504.877 64.2615 504.104 66.3611 504.104 68.714C504.104 71.0668 504.104 74.3971 504.104 78.777H524V100.785H504.104V197H474.014V100.785H457V78.777H473.592V71.103C473.592 58.3251 475.666 49.529 479.849 44.7146C484.243 37.5474 494.824 34 511.626 34C513.56 34 515.317 34.0361 516.864 34.1447Z"/><path d="M586.758 34.1447C588.327 34.2533 590.504 34.4344 593.215 34.6515V60.0626C591.503 59.8454 588.577 59.6644 584.546 59.5558C580.478 59.4472 577.66 60.3521 576.126 62.3068C574.592 64.2615 573.807 66.3611 573.807 68.714C573.807 71.0668 573.807 74.3971 573.807 78.777H594V100.785H573.807V197H543.268V100.785H526V78.777H542.84V71.103C542.84 58.3251 544.944 49.529 549.19 44.7146C553.649 37.5474 564.388 34 581.442 34C583.44 34 585.188 34.0361 586.758 34.1447Z"/></svg></span><span style="--b:#030F30"><svg viewBox="34 34 560 163.5" fill="currentColor" aria-hidden="true"><path d="M119.415 79.4518C127.573 83.0746 134.313 88.8078 139.633 96.6162C144.422 103.51 147.543 111.494 148.962 120.569C149.778 125.88 150.133 133.583 149.955 143.572H64.789C65.2501 155.214 69.3293 163.375 77.0266 168.053C81.7088 170.972 87.3132 172.414 93.8754 172.414C100.828 172.414 106.503 170.655 110.866 167.103C113.243 165.204 115.335 162.53 117.144 159.119H148.359C147.543 166.013 143.748 172.977 137.008 180.082C126.544 191.372 111.859 197 93.0241 197C77.4523 197 63.7248 192.252 51.842 182.72C39.9592 173.223 34 157.747 34 136.291C34 116.208 39.3562 100.802 50.1039 90.0741C60.8517 79.3463 74.7919 74 91.9245 74C102.105 74.0352 111.256 75.829 119.415 79.4518ZM73.6923 105.656C69.3648 110.088 66.669 116.067 65.5339 123.594H118.209C117.641 115.539 114.945 109.454 110.05 105.269C105.191 101.118 99.1252 99.008 91.9245 99.008C84.0854 99.0431 78.0198 101.224 73.6923 105.656Z"/><path d="M186.018 156.129C186.656 161.501 188.076 165.328 190.241 167.611C194.038 171.649 201.101 173.65 211.392 173.65C217.426 173.65 222.217 172.772 225.801 170.981C229.35 169.226 231.124 166.557 231.124 163.011C231.124 159.605 229.705 157.042 226.83 155.251C223.955 153.495 213.309 150.44 194.819 146.122C181.511 142.856 172.141 138.783 166.711 133.902C161.282 129.092 158.549 122.14 158.549 113.081C158.549 102.406 162.808 93.2067 171.29 85.517C179.772 77.8273 191.731 74 207.169 74C221.791 74 233.715 76.8792 242.942 82.6377C252.17 88.3962 257.457 98.3683 258.806 112.519H228.214C227.788 108.621 226.688 105.531 224.878 103.284C221.507 99.1758 215.758 97.1393 207.666 97.1393C200.994 97.1393 196.238 98.1576 193.399 100.229C190.56 102.266 189.141 104.689 189.141 107.462C189.141 110.939 190.631 113.432 193.648 115.012C196.664 116.627 207.311 119.436 225.588 123.404C237.761 126.248 246.917 130.531 252.986 136.255C258.983 142.048 262 149.317 262 158.025C262 169.507 257.67 178.847 249.046 186.115C240.422 193.383 227.043 197 208.979 197C190.56 197 176.932 193.173 168.167 185.483C159.401 177.793 155 167.997 155 156.129H186.018Z"/><path d="M269 100.701V78.7924H285.18V46H315.182V78.7924H334V100.701H315.182V162.861C315.182 167.678 315.78 170.675 316.976 171.888C318.172 173.066 321.865 173.673 328.056 173.673C328.97 173.673 329.955 173.672 330.975 173.601C331.995 173.565 333.015 173.53 334 173.423V196.402L319.649 196.938C305.334 197.437 295.521 194.939 290.28 189.373C286.868 185.84 285.18 180.417 285.18 173.066V100.666H269V100.701Z"/><path d="M396.387 122.743C402.064 122.035 406.144 121.15 408.592 120.053C412.992 118.212 415.191 115.31 415.191 111.381C415.191 106.603 413.488 103.311 410.118 101.47C406.747 99.63 401.78 98.7452 395.287 98.7452C387.978 98.7452 382.762 100.515 379.746 104.09C377.582 106.744 376.127 110.284 375.382 114.779H345.862C346.501 104.585 349.374 96.1968 354.484 89.6134C362.609 79.349 376.553 74.2168 396.316 74.2168C409.16 74.2168 420.585 76.7652 430.59 81.8266C440.596 86.888 445.563 96.4445 445.563 110.496V164.013C445.563 167.729 445.634 172.224 445.776 177.498C445.989 181.497 446.592 184.223 447.585 185.639C448.579 187.054 450.105 188.258 452.092 189.178V197H418.81C417.888 194.629 417.249 189.107 416.894 187.019C416.54 184.966 416.256 182.595 416.043 179.94C411.785 184.506 406.889 188.399 401.354 191.62C394.719 195.407 387.233 197.283 378.895 197.283C368.25 197.283 359.451 194.275 352.497 188.222C345.543 182.17 342.065 173.64 342.065 162.597C342.065 148.262 347.636 137.856 358.812 131.45C364.95 127.946 373.963 125.468 385.849 123.946L396.387 122.743ZM415.085 136.971C413.133 138.175 411.147 139.166 409.16 139.909C407.173 140.652 404.441 141.36 400.964 141.997L394.009 143.271C387.481 144.404 382.797 145.82 379.959 147.448C375.134 150.244 372.721 154.562 372.721 160.402C372.721 165.605 374.176 169.393 377.121 171.693C380.065 174.029 383.649 175.162 387.871 175.162C394.541 175.162 400.715 173.251 406.357 169.393C411.998 165.535 414.907 158.526 415.12 148.297V136.971H415.085Z"/><path d="M516.864 34.1447C518.411 34.2533 520.555 34.4344 523.227 34.6515V60.0626C521.539 59.8454 518.657 59.6644 514.685 59.5558C510.677 59.4472 507.9 60.3521 506.389 62.3068C504.877 64.2615 504.104 66.3611 504.104 68.714C504.104 71.0668 504.104 74.3971 504.104 78.777H524V100.785H504.104V197H474.014V100.785H457V78.777H473.592V71.103C473.592 58.3251 475.666 49.529 479.849 44.7146C484.243 37.5474 494.824 34 511.626 34C513.56 34 515.317 34.0361 516.864 34.1447Z"/><path d="M586.758 34.1447C588.327 34.2533 590.504 34.4344 593.215 34.6515V60.0626C591.503 59.8454 588.577 59.6644 584.546 59.5558C580.478 59.4472 577.66 60.3521 576.126 62.3068C574.592 64.2615 573.807 66.3611 573.807 68.714C573.807 71.0668 573.807 74.3971 573.807 78.777H594V100.785H573.807V197H543.268V100.785H526V78.777H542.84V71.103C542.84 58.3251 544.944 49.529 549.19 44.7146C553.649 37.5474 564.388 34 581.442 34C583.44 34 585.188 34.0361 586.758 34.1447Z"/></svg></span></div>
+            <figcaption><div class="fd-n"><b>Sobre navy e navy profundo</b><span class="num">#142444 e #030F30</span></div><p>Na capa de apresentação e no tema escuro do produto.</p></figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="g ficha ficha-alto">
+        <header>
+          <h4>Branco</h4>
+          <p class="nota num">#FFFFFF</p>
+          <button class="chip" type="button" data-baixar="branco" data-hex="#FFFFFF" aria-label="Baixar o logo branco em SVG"><svg class="ic" aria-hidden="true"><use href="#i-baixar"/></svg>Baixar em SVG</button>
+        </header>
+        <div class="fundos">
+          <figure class="fd">
+            <div class="campo" style="--f:#FFFFFF" role="img" aria-label="Logo da estaff em branco, sobre azul royal."><span style="--b:#0933A3"><svg viewBox="34 34 560 163.5" fill="currentColor" aria-hidden="true"><path d="M119.415 79.4518C127.573 83.0746 134.313 88.8078 139.633 96.6162C144.422 103.51 147.543 111.494 148.962 120.569C149.778 125.88 150.133 133.583 149.955 143.572H64.789C65.2501 155.214 69.3293 163.375 77.0266 168.053C81.7088 170.972 87.3132 172.414 93.8754 172.414C100.828 172.414 106.503 170.655 110.866 167.103C113.243 165.204 115.335 162.53 117.144 159.119H148.359C147.543 166.013 143.748 172.977 137.008 180.082C126.544 191.372 111.859 197 93.0241 197C77.4523 197 63.7248 192.252 51.842 182.72C39.9592 173.223 34 157.747 34 136.291C34 116.208 39.3562 100.802 50.1039 90.0741C60.8517 79.3463 74.7919 74 91.9245 74C102.105 74.0352 111.256 75.829 119.415 79.4518ZM73.6923 105.656C69.3648 110.088 66.669 116.067 65.5339 123.594H118.209C117.641 115.539 114.945 109.454 110.05 105.269C105.191 101.118 99.1252 99.008 91.9245 99.008C84.0854 99.0431 78.0198 101.224 73.6923 105.656Z"/><path d="M186.018 156.129C186.656 161.501 188.076 165.328 190.241 167.611C194.038 171.649 201.101 173.65 211.392 173.65C217.426 173.65 222.217 172.772 225.801 170.981C229.35 169.226 231.124 166.557 231.124 163.011C231.124 159.605 229.705 157.042 226.83 155.251C223.955 153.495 213.309 150.44 194.819 146.122C181.511 142.856 172.141 138.783 166.711 133.902C161.282 129.092 158.549 122.14 158.549 113.081C158.549 102.406 162.808 93.2067 171.29 85.517C179.772 77.8273 191.731 74 207.169 74C221.791 74 233.715 76.8792 242.942 82.6377C252.17 88.3962 257.457 98.3683 258.806 112.519H228.214C227.788 108.621 226.688 105.531 224.878 103.284C221.507 99.1758 215.758 97.1393 207.666 97.1393C200.994 97.1393 196.238 98.1576 193.399 100.229C190.56 102.266 189.141 104.689 189.141 107.462C189.141 110.939 190.631 113.432 193.648 115.012C196.664 116.627 207.311 119.436 225.588 123.404C237.761 126.248 246.917 130.531 252.986 136.255C258.983 142.048 262 149.317 262 158.025C262 169.507 257.67 178.847 249.046 186.115C240.422 193.383 227.043 197 208.979 197C190.56 197 176.932 193.173 168.167 185.483C159.401 177.793 155 167.997 155 156.129H186.018Z"/><path d="M269 100.701V78.7924H285.18V46H315.182V78.7924H334V100.701H315.182V162.861C315.182 167.678 315.78 170.675 316.976 171.888C318.172 173.066 321.865 173.673 328.056 173.673C328.97 173.673 329.955 173.672 330.975 173.601C331.995 173.565 333.015 173.53 334 173.423V196.402L319.649 196.938C305.334 197.437 295.521 194.939 290.28 189.373C286.868 185.84 285.18 180.417 285.18 173.066V100.666H269V100.701Z"/><path d="M396.387 122.743C402.064 122.035 406.144 121.15 408.592 120.053C412.992 118.212 415.191 115.31 415.191 111.381C415.191 106.603 413.488 103.311 410.118 101.47C406.747 99.63 401.78 98.7452 395.287 98.7452C387.978 98.7452 382.762 100.515 379.746 104.09C377.582 106.744 376.127 110.284 375.382 114.779H345.862C346.501 104.585 349.374 96.1968 354.484 89.6134C362.609 79.349 376.553 74.2168 396.316 74.2168C409.16 74.2168 420.585 76.7652 430.59 81.8266C440.596 86.888 445.563 96.4445 445.563 110.496V164.013C445.563 167.729 445.634 172.224 445.776 177.498C445.989 181.497 446.592 184.223 447.585 185.639C448.579 187.054 450.105 188.258 452.092 189.178V197H418.81C417.888 194.629 417.249 189.107 416.894 187.019C416.54 184.966 416.256 182.595 416.043 179.94C411.785 184.506 406.889 188.399 401.354 191.62C394.719 195.407 387.233 197.283 378.895 197.283C368.25 197.283 359.451 194.275 352.497 188.222C345.543 182.17 342.065 173.64 342.065 162.597C342.065 148.262 347.636 137.856 358.812 131.45C364.95 127.946 373.963 125.468 385.849 123.946L396.387 122.743ZM415.085 136.971C413.133 138.175 411.147 139.166 409.16 139.909C407.173 140.652 404.441 141.36 400.964 141.997L394.009 143.271C387.481 144.404 382.797 145.82 379.959 147.448C375.134 150.244 372.721 154.562 372.721 160.402C372.721 165.605 374.176 169.393 377.121 171.693C380.065 174.029 383.649 175.162 387.871 175.162C394.541 175.162 400.715 173.251 406.357 169.393C411.998 165.535 414.907 158.526 415.12 148.297V136.971H415.085Z"/><path d="M516.864 34.1447C518.411 34.2533 520.555 34.4344 523.227 34.6515V60.0626C521.539 59.8454 518.657 59.6644 514.685 59.5558C510.677 59.4472 507.9 60.3521 506.389 62.3068C504.877 64.2615 504.104 66.3611 504.104 68.714C504.104 71.0668 504.104 74.3971 504.104 78.777H524V100.785H504.104V197H474.014V100.785H457V78.777H473.592V71.103C473.592 58.3251 475.666 49.529 479.849 44.7146C484.243 37.5474 494.824 34 511.626 34C513.56 34 515.317 34.0361 516.864 34.1447Z"/><path d="M586.758 34.1447C588.327 34.2533 590.504 34.4344 593.215 34.6515V60.0626C591.503 59.8454 588.577 59.6644 584.546 59.5558C580.478 59.4472 577.66 60.3521 576.126 62.3068C574.592 64.2615 573.807 66.3611 573.807 68.714C573.807 71.0668 573.807 74.3971 573.807 78.777H594V100.785H573.807V197H543.268V100.785H526V78.777H542.84V71.103C542.84 58.3251 544.944 49.529 549.19 44.7146C553.649 37.5474 564.388 34 581.442 34C583.44 34 585.188 34.0361 586.758 34.1447Z"/></svg></span></div>
+            <figcaption><div class="fd-n"><b>Sobre azul royal</b><span class="num">#0933A3</span></div><p>Em peça de social de fundo royal.</p></figcaption>
+          </figure>
+          <figure class="fd">
+            <div class="campo" style="--f:#FFFFFF" role="img" aria-label="Logo da estaff em branco, sobre rosa."><span style="--b:#EC4464"><svg viewBox="34 34 560 163.5" fill="currentColor" aria-hidden="true"><path d="M119.415 79.4518C127.573 83.0746 134.313 88.8078 139.633 96.6162C144.422 103.51 147.543 111.494 148.962 120.569C149.778 125.88 150.133 133.583 149.955 143.572H64.789C65.2501 155.214 69.3293 163.375 77.0266 168.053C81.7088 170.972 87.3132 172.414 93.8754 172.414C100.828 172.414 106.503 170.655 110.866 167.103C113.243 165.204 115.335 162.53 117.144 159.119H148.359C147.543 166.013 143.748 172.977 137.008 180.082C126.544 191.372 111.859 197 93.0241 197C77.4523 197 63.7248 192.252 51.842 182.72C39.9592 173.223 34 157.747 34 136.291C34 116.208 39.3562 100.802 50.1039 90.0741C60.8517 79.3463 74.7919 74 91.9245 74C102.105 74.0352 111.256 75.829 119.415 79.4518ZM73.6923 105.656C69.3648 110.088 66.669 116.067 65.5339 123.594H118.209C117.641 115.539 114.945 109.454 110.05 105.269C105.191 101.118 99.1252 99.008 91.9245 99.008C84.0854 99.0431 78.0198 101.224 73.6923 105.656Z"/><path d="M186.018 156.129C186.656 161.501 188.076 165.328 190.241 167.611C194.038 171.649 201.101 173.65 211.392 173.65C217.426 173.65 222.217 172.772 225.801 170.981C229.35 169.226 231.124 166.557 231.124 163.011C231.124 159.605 229.705 157.042 226.83 155.251C223.955 153.495 213.309 150.44 194.819 146.122C181.511 142.856 172.141 138.783 166.711 133.902C161.282 129.092 158.549 122.14 158.549 113.081C158.549 102.406 162.808 93.2067 171.29 85.517C179.772 77.8273 191.731 74 207.169 74C221.791 74 233.715 76.8792 242.942 82.6377C252.17 88.3962 257.457 98.3683 258.806 112.519H228.214C227.788 108.621 226.688 105.531 224.878 103.284C221.507 99.1758 215.758 97.1393 207.666 97.1393C200.994 97.1393 196.238 98.1576 193.399 100.229C190.56 102.266 189.141 104.689 189.141 107.462C189.141 110.939 190.631 113.432 193.648 115.012C196.664 116.627 207.311 119.436 225.588 123.404C237.761 126.248 246.917 130.531 252.986 136.255C258.983 142.048 262 149.317 262 158.025C262 169.507 257.67 178.847 249.046 186.115C240.422 193.383 227.043 197 208.979 197C190.56 197 176.932 193.173 168.167 185.483C159.401 177.793 155 167.997 155 156.129H186.018Z"/><path d="M269 100.701V78.7924H285.18V46H315.182V78.7924H334V100.701H315.182V162.861C315.182 167.678 315.78 170.675 316.976 171.888C318.172 173.066 321.865 173.673 328.056 173.673C328.97 173.673 329.955 173.672 330.975 173.601C331.995 173.565 333.015 173.53 334 173.423V196.402L319.649 196.938C305.334 197.437 295.521 194.939 290.28 189.373C286.868 185.84 285.18 180.417 285.18 173.066V100.666H269V100.701Z"/><path d="M396.387 122.743C402.064 122.035 406.144 121.15 408.592 120.053C412.992 118.212 415.191 115.31 415.191 111.381C415.191 106.603 413.488 103.311 410.118 101.47C406.747 99.63 401.78 98.7452 395.287 98.7452C387.978 98.7452 382.762 100.515 379.746 104.09C377.582 106.744 376.127 110.284 375.382 114.779H345.862C346.501 104.585 349.374 96.1968 354.484 89.6134C362.609 79.349 376.553 74.2168 396.316 74.2168C409.16 74.2168 420.585 76.7652 430.59 81.8266C440.596 86.888 445.563 96.4445 445.563 110.496V164.013C445.563 167.729 445.634 172.224 445.776 177.498C445.989 181.497 446.592 184.223 447.585 185.639C448.579 187.054 450.105 188.258 452.092 189.178V197H418.81C417.888 194.629 417.249 189.107 416.894 187.019C416.54 184.966 416.256 182.595 416.043 179.94C411.785 184.506 406.889 188.399 401.354 191.62C394.719 195.407 387.233 197.283 378.895 197.283C368.25 197.283 359.451 194.275 352.497 188.222C345.543 182.17 342.065 173.64 342.065 162.597C342.065 148.262 347.636 137.856 358.812 131.45C364.95 127.946 373.963 125.468 385.849 123.946L396.387 122.743ZM415.085 136.971C413.133 138.175 411.147 139.166 409.16 139.909C407.173 140.652 404.441 141.36 400.964 141.997L394.009 143.271C387.481 144.404 382.797 145.82 379.959 147.448C375.134 150.244 372.721 154.562 372.721 160.402C372.721 165.605 374.176 169.393 377.121 171.693C380.065 174.029 383.649 175.162 387.871 175.162C394.541 175.162 400.715 173.251 406.357 169.393C411.998 165.535 414.907 158.526 415.12 148.297V136.971H415.085Z"/><path d="M516.864 34.1447C518.411 34.2533 520.555 34.4344 523.227 34.6515V60.0626C521.539 59.8454 518.657 59.6644 514.685 59.5558C510.677 59.4472 507.9 60.3521 506.389 62.3068C504.877 64.2615 504.104 66.3611 504.104 68.714C504.104 71.0668 504.104 74.3971 504.104 78.777H524V100.785H504.104V197H474.014V100.785H457V78.777H473.592V71.103C473.592 58.3251 475.666 49.529 479.849 44.7146C484.243 37.5474 494.824 34 511.626 34C513.56 34 515.317 34.0361 516.864 34.1447Z"/><path d="M586.758 34.1447C588.327 34.2533 590.504 34.4344 593.215 34.6515V60.0626C591.503 59.8454 588.577 59.6644 584.546 59.5558C580.478 59.4472 577.66 60.3521 576.126 62.3068C574.592 64.2615 573.807 66.3611 573.807 68.714C573.807 71.0668 573.807 74.3971 573.807 78.777H594V100.785H573.807V197H543.268V100.785H526V78.777H542.84V71.103C542.84 58.3251 544.944 49.529 549.19 44.7146C553.649 37.5474 564.388 34 581.442 34C583.44 34 585.188 34.0361 586.758 34.1447Z"/></svg></span></div>
+            <figcaption><div class="fd-n"><b>Sobre rosa</b><span class="num">#EC4464</span></div><p>Em peça de campo rosa, com o logo grande.</p></figcaption>
+          </figure>
+          <figure class="fd">
+            <div class="campo" style="--f:#FFFFFF" role="img" aria-label="Logo da estaff em branco, sobre navy."><span style="--b:#142444"><svg viewBox="34 34 560 163.5" fill="currentColor" aria-hidden="true"><path d="M119.415 79.4518C127.573 83.0746 134.313 88.8078 139.633 96.6162C144.422 103.51 147.543 111.494 148.962 120.569C149.778 125.88 150.133 133.583 149.955 143.572H64.789C65.2501 155.214 69.3293 163.375 77.0266 168.053C81.7088 170.972 87.3132 172.414 93.8754 172.414C100.828 172.414 106.503 170.655 110.866 167.103C113.243 165.204 115.335 162.53 117.144 159.119H148.359C147.543 166.013 143.748 172.977 137.008 180.082C126.544 191.372 111.859 197 93.0241 197C77.4523 197 63.7248 192.252 51.842 182.72C39.9592 173.223 34 157.747 34 136.291C34 116.208 39.3562 100.802 50.1039 90.0741C60.8517 79.3463 74.7919 74 91.9245 74C102.105 74.0352 111.256 75.829 119.415 79.4518ZM73.6923 105.656C69.3648 110.088 66.669 116.067 65.5339 123.594H118.209C117.641 115.539 114.945 109.454 110.05 105.269C105.191 101.118 99.1252 99.008 91.9245 99.008C84.0854 99.0431 78.0198 101.224 73.6923 105.656Z"/><path d="M186.018 156.129C186.656 161.501 188.076 165.328 190.241 167.611C194.038 171.649 201.101 173.65 211.392 173.65C217.426 173.65 222.217 172.772 225.801 170.981C229.35 169.226 231.124 166.557 231.124 163.011C231.124 159.605 229.705 157.042 226.83 155.251C223.955 153.495 213.309 150.44 194.819 146.122C181.511 142.856 172.141 138.783 166.711 133.902C161.282 129.092 158.549 122.14 158.549 113.081C158.549 102.406 162.808 93.2067 171.29 85.517C179.772 77.8273 191.731 74 207.169 74C221.791 74 233.715 76.8792 242.942 82.6377C252.17 88.3962 257.457 98.3683 258.806 112.519H228.214C227.788 108.621 226.688 105.531 224.878 103.284C221.507 99.1758 215.758 97.1393 207.666 97.1393C200.994 97.1393 196.238 98.1576 193.399 100.229C190.56 102.266 189.141 104.689 189.141 107.462C189.141 110.939 190.631 113.432 193.648 115.012C196.664 116.627 207.311 119.436 225.588 123.404C237.761 126.248 246.917 130.531 252.986 136.255C258.983 142.048 262 149.317 262 158.025C262 169.507 257.67 178.847 249.046 186.115C240.422 193.383 227.043 197 208.979 197C190.56 197 176.932 193.173 168.167 185.483C159.401 177.793 155 167.997 155 156.129H186.018Z"/><path d="M269 100.701V78.7924H285.18V46H315.182V78.7924H334V100.701H315.182V162.861C315.182 167.678 315.78 170.675 316.976 171.888C318.172 173.066 321.865 173.673 328.056 173.673C328.97 173.673 329.955 173.672 330.975 173.601C331.995 173.565 333.015 173.53 334 173.423V196.402L319.649 196.938C305.334 197.437 295.521 194.939 290.28 189.373C286.868 185.84 285.18 180.417 285.18 173.066V100.666H269V100.701Z"/><path d="M396.387 122.743C402.064 122.035 406.144 121.15 408.592 120.053C412.992 118.212 415.191 115.31 415.191 111.381C415.191 106.603 413.488 103.311 410.118 101.47C406.747 99.63 401.78 98.7452 395.287 98.7452C387.978 98.7452 382.762 100.515 379.746 104.09C377.582 106.744 376.127 110.284 375.382 114.779H345.862C346.501 104.585 349.374 96.1968 354.484 89.6134C362.609 79.349 376.553 74.2168 396.316 74.2168C409.16 74.2168 420.585 76.7652 430.59 81.8266C440.596 86.888 445.563 96.4445 445.563 110.496V164.013C445.563 167.729 445.634 172.224 445.776 177.498C445.989 181.497 446.592 184.223 447.585 185.639C448.579 187.054 450.105 188.258 452.092 189.178V197H418.81C417.888 194.629 417.249 189.107 416.894 187.019C416.54 184.966 416.256 182.595 416.043 179.94C411.785 184.506 406.889 188.399 401.354 191.62C394.719 195.407 387.233 197.283 378.895 197.283C368.25 197.283 359.451 194.275 352.497 188.222C345.543 182.17 342.065 173.64 342.065 162.597C342.065 148.262 347.636 137.856 358.812 131.45C364.95 127.946 373.963 125.468 385.849 123.946L396.387 122.743ZM415.085 136.971C413.133 138.175 411.147 139.166 409.16 139.909C407.173 140.652 404.441 141.36 400.964 141.997L394.009 143.271C387.481 144.404 382.797 145.82 379.959 147.448C375.134 150.244 372.721 154.562 372.721 160.402C372.721 165.605 374.176 169.393 377.121 171.693C380.065 174.029 383.649 175.162 387.871 175.162C394.541 175.162 400.715 173.251 406.357 169.393C411.998 165.535 414.907 158.526 415.12 148.297V136.971H415.085Z"/><path d="M516.864 34.1447C518.411 34.2533 520.555 34.4344 523.227 34.6515V60.0626C521.539 59.8454 518.657 59.6644 514.685 59.5558C510.677 59.4472 507.9 60.3521 506.389 62.3068C504.877 64.2615 504.104 66.3611 504.104 68.714C504.104 71.0668 504.104 74.3971 504.104 78.777H524V100.785H504.104V197H474.014V100.785H457V78.777H473.592V71.103C473.592 58.3251 475.666 49.529 479.849 44.7146C484.243 37.5474 494.824 34 511.626 34C513.56 34 515.317 34.0361 516.864 34.1447Z"/><path d="M586.758 34.1447C588.327 34.2533 590.504 34.4344 593.215 34.6515V60.0626C591.503 59.8454 588.577 59.6644 584.546 59.5558C580.478 59.4472 577.66 60.3521 576.126 62.3068C574.592 64.2615 573.807 66.3611 573.807 68.714C573.807 71.0668 573.807 74.3971 573.807 78.777H594V100.785H573.807V197H543.268V100.785H526V78.777H542.84V71.103C542.84 58.3251 544.944 49.529 549.19 44.7146C553.649 37.5474 564.388 34 581.442 34C583.44 34 585.188 34.0361 586.758 34.1447Z"/></svg></span></div>
+            <figcaption><div class="fd-n"><b>Sobre navy</b><span class="num">#142444</span></div><p>Em peça de fundo navy, quando o texto da peça também vai em branco.</p></figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <div class="g dupla" id="logo-protecao">
+        <header>
+          <h3>Área de proteção</h3>
+          <p>Em volta do logo fica livre um espaço igual a um terço da altura da letra e. Texto, foto, borda da peça e outro logo ficam fora desse espaço.</p>
+          <p class="nota">Esse espaço é igual a um quarto da altura do logo.</p>
+        </header>
+        <figure>
+          <div class="zona-campo">
+            <svg viewBox="-62 -21 752 273" role="img" aria-label="Diagrama da área de proteção. O logo da estaff, em navy, com a área de proteção marcada em volta. A área tem a largura de um terço da altura da letra e, como mostra a régua à esquerda do logo.">
+              <path class="z-livre" fill-rule="evenodd" d="M-7-7H635V238H-7ZM34 34V197H594V34Z"/>
+              <path class="z-canto" d="M34-7V34H-7M594-7V34H635M34 238V197H-7M594 238V197H635"/>
+              <rect class="z-borda" x="-7" y="-7" width="642" height="245"/>
+              <path class="z-guia" d="M-30 74H88M-30 197H34M-30 238H-7"/>
+              <path class="z-regua" d="M-36 74V197M-42 74H-30M-42 115H-30M-42 156H-30M-42 197H-30M-42 238H-30"/>
+              <path class="z-terco" d="M-36 197V238"/>
+              <g fill="currentColor"><path d="M119.415 79.4518C127.573 83.0746 134.313 88.8078 139.633 96.6162C144.422 103.51 147.543 111.494 148.962 120.569C149.778 125.88 150.133 133.583 149.955 143.572H64.789C65.2501 155.214 69.3293 163.375 77.0266 168.053C81.7088 170.972 87.3132 172.414 93.8754 172.414C100.828 172.414 106.503 170.655 110.866 167.103C113.243 165.204 115.335 162.53 117.144 159.119H148.359C147.543 166.013 143.748 172.977 137.008 180.082C126.544 191.372 111.859 197 93.0241 197C77.4523 197 63.7248 192.252 51.842 182.72C39.9592 173.223 34 157.747 34 136.291C34 116.208 39.3562 100.802 50.1039 90.0741C60.8517 79.3463 74.7919 74 91.9245 74C102.105 74.0352 111.256 75.829 119.415 79.4518ZM73.6923 105.656C69.3648 110.088 66.669 116.067 65.5339 123.594H118.209C117.641 115.539 114.945 109.454 110.05 105.269C105.191 101.118 99.1252 99.008 91.9245 99.008C84.0854 99.0431 78.0198 101.224 73.6923 105.656Z"/><path d="M186.018 156.129C186.656 161.501 188.076 165.328 190.241 167.611C194.038 171.649 201.101 173.65 211.392 173.65C217.426 173.65 222.217 172.772 225.801 170.981C229.35 169.226 231.124 166.557 231.124 163.011C231.124 159.605 229.705 157.042 226.83 155.251C223.955 153.495 213.309 150.44 194.819 146.122C181.511 142.856 172.141 138.783 166.711 133.902C161.282 129.092 158.549 122.14 158.549 113.081C158.549 102.406 162.808 93.2067 171.29 85.517C179.772 77.8273 191.731 74 207.169 74C221.791 74 233.715 76.8792 242.942 82.6377C252.17 88.3962 257.457 98.3683 258.806 112.519H228.214C227.788 108.621 226.688 105.531 224.878 103.284C221.507 99.1758 215.758 97.1393 207.666 97.1393C200.994 97.1393 196.238 98.1576 193.399 100.229C190.56 102.266 189.141 104.689 189.141 107.462C189.141 110.939 190.631 113.432 193.648 115.012C196.664 116.627 207.311 119.436 225.588 123.404C237.761 126.248 246.917 130.531 252.986 136.255C258.983 142.048 262 149.317 262 158.025C262 169.507 257.67 178.847 249.046 186.115C240.422 193.383 227.043 197 208.979 197C190.56 197 176.932 193.173 168.167 185.483C159.401 177.793 155 167.997 155 156.129H186.018Z"/><path d="M269 100.701V78.7924H285.18V46H315.182V78.7924H334V100.701H315.182V162.861C315.182 167.678 315.78 170.675 316.976 171.888C318.172 173.066 321.865 173.673 328.056 173.673C328.97 173.673 329.955 173.672 330.975 173.601C331.995 173.565 333.015 173.53 334 173.423V196.402L319.649 196.938C305.334 197.437 295.521 194.939 290.28 189.373C286.868 185.84 285.18 180.417 285.18 173.066V100.666H269V100.701Z"/><path d="M396.387 122.743C402.064 122.035 406.144 121.15 408.592 120.053C412.992 118.212 415.191 115.31 415.191 111.381C415.191 106.603 413.488 103.311 410.118 101.47C406.747 99.63 401.78 98.7452 395.287 98.7452C387.978 98.7452 382.762 100.515 379.746 104.09C377.582 106.744 376.127 110.284 375.382 114.779H345.862C346.501 104.585 349.374 96.1968 354.484 89.6134C362.609 79.349 376.553 74.2168 396.316 74.2168C409.16 74.2168 420.585 76.7652 430.59 81.8266C440.596 86.888 445.563 96.4445 445.563 110.496V164.013C445.563 167.729 445.634 172.224 445.776 177.498C445.989 181.497 446.592 184.223 447.585 185.639C448.579 187.054 450.105 188.258 452.092 189.178V197H418.81C417.888 194.629 417.249 189.107 416.894 187.019C416.54 184.966 416.256 182.595 416.043 179.94C411.785 184.506 406.889 188.399 401.354 191.62C394.719 195.407 387.233 197.283 378.895 197.283C368.25 197.283 359.451 194.275 352.497 188.222C345.543 182.17 342.065 173.64 342.065 162.597C342.065 148.262 347.636 137.856 358.812 131.45C364.95 127.946 373.963 125.468 385.849 123.946L396.387 122.743ZM415.085 136.971C413.133 138.175 411.147 139.166 409.16 139.909C407.173 140.652 404.441 141.36 400.964 141.997L394.009 143.271C387.481 144.404 382.797 145.82 379.959 147.448C375.134 150.244 372.721 154.562 372.721 160.402C372.721 165.605 374.176 169.393 377.121 171.693C380.065 174.029 383.649 175.162 387.871 175.162C394.541 175.162 400.715 173.251 406.357 169.393C411.998 165.535 414.907 158.526 415.12 148.297V136.971H415.085Z"/><path d="M516.864 34.1447C518.411 34.2533 520.555 34.4344 523.227 34.6515V60.0626C521.539 59.8454 518.657 59.6644 514.685 59.5558C510.677 59.4472 507.9 60.3521 506.389 62.3068C504.877 64.2615 504.104 66.3611 504.104 68.714C504.104 71.0668 504.104 74.3971 504.104 78.777H524V100.785H504.104V197H474.014V100.785H457V78.777H473.592V71.103C473.592 58.3251 475.666 49.529 479.849 44.7146C484.243 37.5474 494.824 34 511.626 34C513.56 34 515.317 34.0361 516.864 34.1447Z"/><path d="M586.758 34.1447C588.327 34.2533 590.504 34.4344 593.215 34.6515V60.0626C591.503 59.8454 588.577 59.6644 584.546 59.5558C580.478 59.4472 577.66 60.3521 576.126 62.3068C574.592 64.2615 573.807 66.3611 573.807 68.714C573.807 71.0668 573.807 74.3971 573.807 78.777H594V100.785H573.807V197H543.268V100.785H526V78.777H542.84V71.103C542.84 58.3251 544.944 49.529 549.19 44.7146C553.649 37.5474 564.388 34 581.442 34C583.44 34 585.188 34.0361 586.758 34.1447Z"/></g>
+            </svg>
+          </div>
+          <figcaption>
+            <ul class="prop-leg">
+              <li><i class="q" style="--c:#FFC9D4"></i>Área de proteção</li>
+              <li><i class="t" style="--c:#EC4464"></i>Um terço da altura da letra e</li>
+            </ul>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="g dupla" id="logo-minimo">
+        <header>
+          <h3>Tamanho mínimo</h3>
+          <p class="num">Em tela, 64&nbsp;px de largura, medidos na peça em tamanho real. Em impresso, 18&nbsp;mm de largura.</p>
+          <p class="nota">As três amostras estão no tamanho real.</p>
+        </header>
+        <div>
+          <ul class="tamanhos">
+            <li class="tm-64"><div><svg viewBox="34 34 560 163.5" fill="currentColor" aria-label="estaff" role="img"><path d="M119.415 79.4518C127.573 83.0746 134.313 88.8078 139.633 96.6162C144.422 103.51 147.543 111.494 148.962 120.569C149.778 125.88 150.133 133.583 149.955 143.572H64.789C65.2501 155.214 69.3293 163.375 77.0266 168.053C81.7088 170.972 87.3132 172.414 93.8754 172.414C100.828 172.414 106.503 170.655 110.866 167.103C113.243 165.204 115.335 162.53 117.144 159.119H148.359C147.543 166.013 143.748 172.977 137.008 180.082C126.544 191.372 111.859 197 93.0241 197C77.4523 197 63.7248 192.252 51.842 182.72C39.9592 173.223 34 157.747 34 136.291C34 116.208 39.3562 100.802 50.1039 90.0741C60.8517 79.3463 74.7919 74 91.9245 74C102.105 74.0352 111.256 75.829 119.415 79.4518ZM73.6923 105.656C69.3648 110.088 66.669 116.067 65.5339 123.594H118.209C117.641 115.539 114.945 109.454 110.05 105.269C105.191 101.118 99.1252 99.008 91.9245 99.008C84.0854 99.0431 78.0198 101.224 73.6923 105.656Z"/><path d="M186.018 156.129C186.656 161.501 188.076 165.328 190.241 167.611C194.038 171.649 201.101 173.65 211.392 173.65C217.426 173.65 222.217 172.772 225.801 170.981C229.35 169.226 231.124 166.557 231.124 163.011C231.124 159.605 229.705 157.042 226.83 155.251C223.955 153.495 213.309 150.44 194.819 146.122C181.511 142.856 172.141 138.783 166.711 133.902C161.282 129.092 158.549 122.14 158.549 113.081C158.549 102.406 162.808 93.2067 171.29 85.517C179.772 77.8273 191.731 74 207.169 74C221.791 74 233.715 76.8792 242.942 82.6377C252.17 88.3962 257.457 98.3683 258.806 112.519H228.214C227.788 108.621 226.688 105.531 224.878 103.284C221.507 99.1758 215.758 97.1393 207.666 97.1393C200.994 97.1393 196.238 98.1576 193.399 100.229C190.56 102.266 189.141 104.689 189.141 107.462C189.141 110.939 190.631 113.432 193.648 115.012C196.664 116.627 207.311 119.436 225.588 123.404C237.761 126.248 246.917 130.531 252.986 136.255C258.983 142.048 262 149.317 262 158.025C262 169.507 257.67 178.847 249.046 186.115C240.422 193.383 227.043 197 208.979 197C190.56 197 176.932 193.173 168.167 185.483C159.401 177.793 155 167.997 155 156.129H186.018Z"/><path d="M269 100.701V78.7924H285.18V46H315.182V78.7924H334V100.701H315.182V162.861C315.182 167.678 315.78 170.675 316.976 171.888C318.172 173.066 321.865 173.673 328.056 173.673C328.97 173.673 329.955 173.672 330.975 173.601C331.995 173.565 333.015 173.53 334 173.423V196.402L319.649 196.938C305.334 197.437 295.521 194.939 290.28 189.373C286.868 185.84 285.18 180.417 285.18 173.066V100.666H269V100.701Z"/><path d="M396.387 122.743C402.064 122.035 406.144 121.15 408.592 120.053C412.992 118.212 415.191 115.31 415.191 111.381C415.191 106.603 413.488 103.311 410.118 101.47C406.747 99.63 401.78 98.7452 395.287 98.7452C387.978 98.7452 382.762 100.515 379.746 104.09C377.582 106.744 376.127 110.284 375.382 114.779H345.862C346.501 104.585 349.374 96.1968 354.484 89.6134C362.609 79.349 376.553 74.2168 396.316 74.2168C409.16 74.2168 420.585 76.7652 430.59 81.8266C440.596 86.888 445.563 96.4445 445.563 110.496V164.013C445.563 167.729 445.634 172.224 445.776 177.498C445.989 181.497 446.592 184.223 447.585 185.639C448.579 187.054 450.105 188.258 452.092 189.178V197H418.81C417.888 194.629 417.249 189.107 416.894 187.019C416.54 184.966 416.256 182.595 416.043 179.94C411.785 184.506 406.889 188.399 401.354 191.62C394.719 195.407 387.233 197.283 378.895 197.283C368.25 197.283 359.451 194.275 352.497 188.222C345.543 182.17 342.065 173.64 342.065 162.597C342.065 148.262 347.636 137.856 358.812 131.45C364.95 127.946 373.963 125.468 385.849 123.946L396.387 122.743ZM415.085 136.971C413.133 138.175 411.147 139.166 409.16 139.909C407.173 140.652 404.441 141.36 400.964 141.997L394.009 143.271C387.481 144.404 382.797 145.82 379.959 147.448C375.134 150.244 372.721 154.562 372.721 160.402C372.721 165.605 374.176 169.393 377.121 171.693C380.065 174.029 383.649 175.162 387.871 175.162C394.541 175.162 400.715 173.251 406.357 169.393C411.998 165.535 414.907 158.526 415.12 148.297V136.971H415.085Z"/><path d="M516.864 34.1447C518.411 34.2533 520.555 34.4344 523.227 34.6515V60.0626C521.539 59.8454 518.657 59.6644 514.685 59.5558C510.677 59.4472 507.9 60.3521 506.389 62.3068C504.877 64.2615 504.104 66.3611 504.104 68.714C504.104 71.0668 504.104 74.3971 504.104 78.777H524V100.785H504.104V197H474.014V100.785H457V78.777H473.592V71.103C473.592 58.3251 475.666 49.529 479.849 44.7146C484.243 37.5474 494.824 34 511.626 34C513.56 34 515.317 34.0361 516.864 34.1447Z"/><path d="M586.758 34.1447C588.327 34.2533 590.504 34.4344 593.215 34.6515V60.0626C591.503 59.8454 588.577 59.6644 584.546 59.5558C580.478 59.4472 577.66 60.3521 576.126 62.3068C574.592 64.2615 573.807 66.3611 573.807 68.714C573.807 71.0668 573.807 74.3971 573.807 78.777H594V100.785H573.807V197H543.268V100.785H526V78.777H542.84V71.103C542.84 58.3251 544.944 49.529 549.19 44.7146C553.649 37.5474 564.388 34 581.442 34C583.44 34 585.188 34.0361 586.758 34.1447Z"/></svg></div><b class="num">64&nbsp;px de largura</b><span class="nota">O tamanho mínimo em tela</span></li>
+            <li class="tm-120"><div><svg viewBox="34 34 560 163.5" fill="currentColor" aria-label="estaff" role="img"><path d="M119.415 79.4518C127.573 83.0746 134.313 88.8078 139.633 96.6162C144.422 103.51 147.543 111.494 148.962 120.569C149.778 125.88 150.133 133.583 149.955 143.572H64.789C65.2501 155.214 69.3293 163.375 77.0266 168.053C81.7088 170.972 87.3132 172.414 93.8754 172.414C100.828 172.414 106.503 170.655 110.866 167.103C113.243 165.204 115.335 162.53 117.144 159.119H148.359C147.543 166.013 143.748 172.977 137.008 180.082C126.544 191.372 111.859 197 93.0241 197C77.4523 197 63.7248 192.252 51.842 182.72C39.9592 173.223 34 157.747 34 136.291C34 116.208 39.3562 100.802 50.1039 90.0741C60.8517 79.3463 74.7919 74 91.9245 74C102.105 74.0352 111.256 75.829 119.415 79.4518ZM73.6923 105.656C69.3648 110.088 66.669 116.067 65.5339 123.594H118.209C117.641 115.539 114.945 109.454 110.05 105.269C105.191 101.118 99.1252 99.008 91.9245 99.008C84.0854 99.0431 78.0198 101.224 73.6923 105.656Z"/><path d="M186.018 156.129C186.656 161.501 188.076 165.328 190.241 167.611C194.038 171.649 201.101 173.65 211.392 173.65C217.426 173.65 222.217 172.772 225.801 170.981C229.35 169.226 231.124 166.557 231.124 163.011C231.124 159.605 229.705 157.042 226.83 155.251C223.955 153.495 213.309 150.44 194.819 146.122C181.511 142.856 172.141 138.783 166.711 133.902C161.282 129.092 158.549 122.14 158.549 113.081C158.549 102.406 162.808 93.2067 171.29 85.517C179.772 77.8273 191.731 74 207.169 74C221.791 74 233.715 76.8792 242.942 82.6377C252.17 88.3962 257.457 98.3683 258.806 112.519H228.214C227.788 108.621 226.688 105.531 224.878 103.284C221.507 99.1758 215.758 97.1393 207.666 97.1393C200.994 97.1393 196.238 98.1576 193.399 100.229C190.56 102.266 189.141 104.689 189.141 107.462C189.141 110.939 190.631 113.432 193.648 115.012C196.664 116.627 207.311 119.436 225.588 123.404C237.761 126.248 246.917 130.531 252.986 136.255C258.983 142.048 262 149.317 262 158.025C262 169.507 257.67 178.847 249.046 186.115C240.422 193.383 227.043 197 208.979 197C190.56 197 176.932 193.173 168.167 185.483C159.401 177.793 155 167.997 155 156.129H186.018Z"/><path d="M269 100.701V78.7924H285.18V46H315.182V78.7924H334V100.701H315.182V162.861C315.182 167.678 315.78 170.675 316.976 171.888C318.172 173.066 321.865 173.673 328.056 173.673C328.97 173.673 329.955 173.672 330.975 173.601C331.995 173.565 333.015 173.53 334 173.423V196.402L319.649 196.938C305.334 197.437 295.521 194.939 290.28 189.373C286.868 185.84 285.18 180.417 285.18 173.066V100.666H269V100.701Z"/><path d="M396.387 122.743C402.064 122.035 406.144 121.15 408.592 120.053C412.992 118.212 415.191 115.31 415.191 111.381C415.191 106.603 413.488 103.311 410.118 101.47C406.747 99.63 401.78 98.7452 395.287 98.7452C387.978 98.7452 382.762 100.515 379.746 104.09C377.582 106.744 376.127 110.284 375.382 114.779H345.862C346.501 104.585 349.374 96.1968 354.484 89.6134C362.609 79.349 376.553 74.2168 396.316 74.2168C409.16 74.2168 420.585 76.7652 430.59 81.8266C440.596 86.888 445.563 96.4445 445.563 110.496V164.013C445.563 167.729 445.634 172.224 445.776 177.498C445.989 181.497 446.592 184.223 447.585 185.639C448.579 187.054 450.105 188.258 452.092 189.178V197H418.81C417.888 194.629 417.249 189.107 416.894 187.019C416.54 184.966 416.256 182.595 416.043 179.94C411.785 184.506 406.889 188.399 401.354 191.62C394.719 195.407 387.233 197.283 378.895 197.283C368.25 197.283 359.451 194.275 352.497 188.222C345.543 182.17 342.065 173.64 342.065 162.597C342.065 148.262 347.636 137.856 358.812 131.45C364.95 127.946 373.963 125.468 385.849 123.946L396.387 122.743ZM415.085 136.971C413.133 138.175 411.147 139.166 409.16 139.909C407.173 140.652 404.441 141.36 400.964 141.997L394.009 143.271C387.481 144.404 382.797 145.82 379.959 147.448C375.134 150.244 372.721 154.562 372.721 160.402C372.721 165.605 374.176 169.393 377.121 171.693C380.065 174.029 383.649 175.162 387.871 175.162C394.541 175.162 400.715 173.251 406.357 169.393C411.998 165.535 414.907 158.526 415.12 148.297V136.971H415.085Z"/><path d="M516.864 34.1447C518.411 34.2533 520.555 34.4344 523.227 34.6515V60.0626C521.539 59.8454 518.657 59.6644 514.685 59.5558C510.677 59.4472 507.9 60.3521 506.389 62.3068C504.877 64.2615 504.104 66.3611 504.104 68.714C504.104 71.0668 504.104 74.3971 504.104 78.777H524V100.785H504.104V197H474.014V100.785H457V78.777H473.592V71.103C473.592 58.3251 475.666 49.529 479.849 44.7146C484.243 37.5474 494.824 34 511.626 34C513.56 34 515.317 34.0361 516.864 34.1447Z"/><path d="M586.758 34.1447C588.327 34.2533 590.504 34.4344 593.215 34.6515V60.0626C591.503 59.8454 588.577 59.6644 584.546 59.5558C580.478 59.4472 577.66 60.3521 576.126 62.3068C574.592 64.2615 573.807 66.3611 573.807 68.714C573.807 71.0668 573.807 74.3971 573.807 78.777H594V100.785H573.807V197H543.268V100.785H526V78.777H542.84V71.103C542.84 58.3251 544.944 49.529 549.19 44.7146C553.649 37.5474 564.388 34 581.442 34C583.44 34 585.188 34.0361 586.758 34.1447Z"/></svg></div><b class="num">120&nbsp;px de largura</b></li>
+            <li class="tm-200"><div><svg viewBox="34 34 560 163.5" fill="currentColor" aria-label="estaff" role="img"><path d="M119.415 79.4518C127.573 83.0746 134.313 88.8078 139.633 96.6162C144.422 103.51 147.543 111.494 148.962 120.569C149.778 125.88 150.133 133.583 149.955 143.572H64.789C65.2501 155.214 69.3293 163.375 77.0266 168.053C81.7088 170.972 87.3132 172.414 93.8754 172.414C100.828 172.414 106.503 170.655 110.866 167.103C113.243 165.204 115.335 162.53 117.144 159.119H148.359C147.543 166.013 143.748 172.977 137.008 180.082C126.544 191.372 111.859 197 93.0241 197C77.4523 197 63.7248 192.252 51.842 182.72C39.9592 173.223 34 157.747 34 136.291C34 116.208 39.3562 100.802 50.1039 90.0741C60.8517 79.3463 74.7919 74 91.9245 74C102.105 74.0352 111.256 75.829 119.415 79.4518ZM73.6923 105.656C69.3648 110.088 66.669 116.067 65.5339 123.594H118.209C117.641 115.539 114.945 109.454 110.05 105.269C105.191 101.118 99.1252 99.008 91.9245 99.008C84.0854 99.0431 78.0198 101.224 73.6923 105.656Z"/><path d="M186.018 156.129C186.656 161.501 188.076 165.328 190.241 167.611C194.038 171.649 201.101 173.65 211.392 173.65C217.426 173.65 222.217 172.772 225.801 170.981C229.35 169.226 231.124 166.557 231.124 163.011C231.124 159.605 229.705 157.042 226.83 155.251C223.955 153.495 213.309 150.44 194.819 146.122C181.511 142.856 172.141 138.783 166.711 133.902C161.282 129.092 158.549 122.14 158.549 113.081C158.549 102.406 162.808 93.2067 171.29 85.517C179.772 77.8273 191.731 74 207.169 74C221.791 74 233.715 76.8792 242.942 82.6377C252.17 88.3962 257.457 98.3683 258.806 112.519H228.214C227.788 108.621 226.688 105.531 224.878 103.284C221.507 99.1758 215.758 97.1393 207.666 97.1393C200.994 97.1393 196.238 98.1576 193.399 100.229C190.56 102.266 189.141 104.689 189.141 107.462C189.141 110.939 190.631 113.432 193.648 115.012C196.664 116.627 207.311 119.436 225.588 123.404C237.761 126.248 246.917 130.531 252.986 136.255C258.983 142.048 262 149.317 262 158.025C262 169.507 257.67 178.847 249.046 186.115C240.422 193.383 227.043 197 208.979 197C190.56 197 176.932 193.173 168.167 185.483C159.401 177.793 155 167.997 155 156.129H186.018Z"/><path d="M269 100.701V78.7924H285.18V46H315.182V78.7924H334V100.701H315.182V162.861C315.182 167.678 315.78 170.675 316.976 171.888C318.172 173.066 321.865 173.673 328.056 173.673C328.97 173.673 329.955 173.672 330.975 173.601C331.995 173.565 333.015 173.53 334 173.423V196.402L319.649 196.938C305.334 197.437 295.521 194.939 290.28 189.373C286.868 185.84 285.18 180.417 285.18 173.066V100.666H269V100.701Z"/><path d="M396.387 122.743C402.064 122.035 406.144 121.15 408.592 120.053C412.992 118.212 415.191 115.31 415.191 111.381C415.191 106.603 413.488 103.311 410.118 101.47C406.747 99.63 401.78 98.7452 395.287 98.7452C387.978 98.7452 382.762 100.515 379.746 104.09C377.582 106.744 376.127 110.284 375.382 114.779H345.862C346.501 104.585 349.374 96.1968 354.484 89.6134C362.609 79.349 376.553 74.2168 396.316 74.2168C409.16 74.2168 420.585 76.7652 430.59 81.8266C440.596 86.888 445.563 96.4445 445.563 110.496V164.013C445.563 167.729 445.634 172.224 445.776 177.498C445.989 181.497 446.592 184.223 447.585 185.639C448.579 187.054 450.105 188.258 452.092 189.178V197H418.81C417.888 194.629 417.249 189.107 416.894 187.019C416.54 184.966 416.256 182.595 416.043 179.94C411.785 184.506 406.889 188.399 401.354 191.62C394.719 195.407 387.233 197.283 378.895 197.283C368.25 197.283 359.451 194.275 352.497 188.222C345.543 182.17 342.065 173.64 342.065 162.597C342.065 148.262 347.636 137.856 358.812 131.45C364.95 127.946 373.963 125.468 385.849 123.946L396.387 122.743ZM415.085 136.971C413.133 138.175 411.147 139.166 409.16 139.909C407.173 140.652 404.441 141.36 400.964 141.997L394.009 143.271C387.481 144.404 382.797 145.82 379.959 147.448C375.134 150.244 372.721 154.562 372.721 160.402C372.721 165.605 374.176 169.393 377.121 171.693C380.065 174.029 383.649 175.162 387.871 175.162C394.541 175.162 400.715 173.251 406.357 169.393C411.998 165.535 414.907 158.526 415.12 148.297V136.971H415.085Z"/><path d="M516.864 34.1447C518.411 34.2533 520.555 34.4344 523.227 34.6515V60.0626C521.539 59.8454 518.657 59.6644 514.685 59.5558C510.677 59.4472 507.9 60.3521 506.389 62.3068C504.877 64.2615 504.104 66.3611 504.104 68.714C504.104 71.0668 504.104 74.3971 504.104 78.777H524V100.785H504.104V197H474.014V100.785H457V78.777H473.592V71.103C473.592 58.3251 475.666 49.529 479.849 44.7146C484.243 37.5474 494.824 34 511.626 34C513.56 34 515.317 34.0361 516.864 34.1447Z"/><path d="M586.758 34.1447C588.327 34.2533 590.504 34.4344 593.215 34.6515V60.0626C591.503 59.8454 588.577 59.6644 584.546 59.5558C580.478 59.4472 577.66 60.3521 576.126 62.3068C574.592 64.2615 573.807 66.3611 573.807 68.714C573.807 71.0668 573.807 74.3971 573.807 78.777H594V100.785H573.807V197H543.268V100.785H526V78.777H542.84V71.103C542.84 58.3251 544.944 49.529 549.19 44.7146C553.649 37.5474 564.388 34 581.442 34C583.44 34 585.188 34.0361 586.758 34.1447Z"/></svg></div><b class="num">200&nbsp;px de largura</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec fundo lg-nao">
+    <div class="w">
+      <div class="g dupla" id="logo-nao">
+        <header>
+          <h3>O que não fazer</h3>
+          <ul class="nao-lista">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg>Digitar a palavra estaff em uma fonte no lugar do logo.</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg>Redesenhar ou gerar o logo.</li>
+          </ul>
+        </header>
+        <div class="vitrine">
+          <figure class="erro erro-estica">
+            <div class="campo" role="img" aria-label="Erro: o logo da estaff esticado para os lados e achatado."><span><svg viewBox="34 34 560 163.5" fill="currentColor" aria-hidden="true"><path d="M119.415 79.4518C127.573 83.0746 134.313 88.8078 139.633 96.6162C144.422 103.51 147.543 111.494 148.962 120.569C149.778 125.88 150.133 133.583 149.955 143.572H64.789C65.2501 155.214 69.3293 163.375 77.0266 168.053C81.7088 170.972 87.3132 172.414 93.8754 172.414C100.828 172.414 106.503 170.655 110.866 167.103C113.243 165.204 115.335 162.53 117.144 159.119H148.359C147.543 166.013 143.748 172.977 137.008 180.082C126.544 191.372 111.859 197 93.0241 197C77.4523 197 63.7248 192.252 51.842 182.72C39.9592 173.223 34 157.747 34 136.291C34 116.208 39.3562 100.802 50.1039 90.0741C60.8517 79.3463 74.7919 74 91.9245 74C102.105 74.0352 111.256 75.829 119.415 79.4518ZM73.6923 105.656C69.3648 110.088 66.669 116.067 65.5339 123.594H118.209C117.641 115.539 114.945 109.454 110.05 105.269C105.191 101.118 99.1252 99.008 91.9245 99.008C84.0854 99.0431 78.0198 101.224 73.6923 105.656Z"/><path d="M186.018 156.129C186.656 161.501 188.076 165.328 190.241 167.611C194.038 171.649 201.101 173.65 211.392 173.65C217.426 173.65 222.217 172.772 225.801 170.981C229.35 169.226 231.124 166.557 231.124 163.011C231.124 159.605 229.705 157.042 226.83 155.251C223.955 153.495 213.309 150.44 194.819 146.122C181.511 142.856 172.141 138.783 166.711 133.902C161.282 129.092 158.549 122.14 158.549 113.081C158.549 102.406 162.808 93.2067 171.29 85.517C179.772 77.8273 191.731 74 207.169 74C221.791 74 233.715 76.8792 242.942 82.6377C252.17 88.3962 257.457 98.3683 258.806 112.519H228.214C227.788 108.621 226.688 105.531 224.878 103.284C221.507 99.1758 215.758 97.1393 207.666 97.1393C200.994 97.1393 196.238 98.1576 193.399 100.229C190.56 102.266 189.141 104.689 189.141 107.462C189.141 110.939 190.631 113.432 193.648 115.012C196.664 116.627 207.311 119.436 225.588 123.404C237.761 126.248 246.917 130.531 252.986 136.255C258.983 142.048 262 149.317 262 158.025C262 169.507 257.67 178.847 249.046 186.115C240.422 193.383 227.043 197 208.979 197C190.56 197 176.932 193.173 168.167 185.483C159.401 177.793 155 167.997 155 156.129H186.018Z"/><path d="M269 100.701V78.7924H285.18V46H315.182V78.7924H334V100.701H315.182V162.861C315.182 167.678 315.78 170.675 316.976 171.888C318.172 173.066 321.865 173.673 328.056 173.673C328.97 173.673 329.955 173.672 330.975 173.601C331.995 173.565 333.015 173.53 334 173.423V196.402L319.649 196.938C305.334 197.437 295.521 194.939 290.28 189.373C286.868 185.84 285.18 180.417 285.18 173.066V100.666H269V100.701Z"/><path d="M396.387 122.743C402.064 122.035 406.144 121.15 408.592 120.053C412.992 118.212 415.191 115.31 415.191 111.381C415.191 106.603 413.488 103.311 410.118 101.47C406.747 99.63 401.78 98.7452 395.287 98.7452C387.978 98.7452 382.762 100.515 379.746 104.09C377.582 106.744 376.127 110.284 375.382 114.779H345.862C346.501 104.585 349.374 96.1968 354.484 89.6134C362.609 79.349 376.553 74.2168 396.316 74.2168C409.16 74.2168 420.585 76.7652 430.59 81.8266C440.596 86.888 445.563 96.4445 445.563 110.496V164.013C445.563 167.729 445.634 172.224 445.776 177.498C445.989 181.497 446.592 184.223 447.585 185.639C448.579 187.054 450.105 188.258 452.092 189.178V197H418.81C417.888 194.629 417.249 189.107 416.894 187.019C416.54 184.966 416.256 182.595 416.043 179.94C411.785 184.506 406.889 188.399 401.354 191.62C394.719 195.407 387.233 197.283 378.895 197.283C368.25 197.283 359.451 194.275 352.497 188.222C345.543 182.17 342.065 173.64 342.065 162.597C342.065 148.262 347.636 137.856 358.812 131.45C364.95 127.946 373.963 125.468 385.849 123.946L396.387 122.743ZM415.085 136.971C413.133 138.175 411.147 139.166 409.16 139.909C407.173 140.652 404.441 141.36 400.964 141.997L394.009 143.271C387.481 144.404 382.797 145.82 379.959 147.448C375.134 150.244 372.721 154.562 372.721 160.402C372.721 165.605 374.176 169.393 377.121 171.693C380.065 174.029 383.649 175.162 387.871 175.162C394.541 175.162 400.715 173.251 406.357 169.393C411.998 165.535 414.907 158.526 415.12 148.297V136.971H415.085Z"/><path d="M516.864 34.1447C518.411 34.2533 520.555 34.4344 523.227 34.6515V60.0626C521.539 59.8454 518.657 59.6644 514.685 59.5558C510.677 59.4472 507.9 60.3521 506.389 62.3068C504.877 64.2615 504.104 66.3611 504.104 68.714C504.104 71.0668 504.104 74.3971 504.104 78.777H524V100.785H504.104V197H474.014V100.785H457V78.777H473.592V71.103C473.592 58.3251 475.666 49.529 479.849 44.7146C484.243 37.5474 494.824 34 511.626 34C513.56 34 515.317 34.0361 516.864 34.1447Z"/><path d="M586.758 34.1447C588.327 34.2533 590.504 34.4344 593.215 34.6515V60.0626C591.503 59.8454 588.577 59.6644 584.546 59.5558C580.478 59.4472 577.66 60.3521 576.126 62.3068C574.592 64.2615 573.807 66.3611 573.807 68.714C573.807 71.0668 573.807 74.3971 573.807 78.777H594V100.785H573.807V197H543.268V100.785H526V78.777H542.84V71.103C542.84 58.3251 544.944 49.529 549.19 44.7146C553.649 37.5474 564.388 34 581.442 34C583.44 34 585.188 34.0361 586.758 34.1447Z"/></svg></span></div>
+            <figcaption><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg>Esticar ou achatar o logo.</figcaption>
+          </figure>
+          <figure class="erro erro-gira">
+            <div class="campo" role="img" aria-label="Erro: o logo da estaff girado."><span><svg viewBox="34 34 560 163.5" fill="currentColor" aria-hidden="true"><path d="M119.415 79.4518C127.573 83.0746 134.313 88.8078 139.633 96.6162C144.422 103.51 147.543 111.494 148.962 120.569C149.778 125.88 150.133 133.583 149.955 143.572H64.789C65.2501 155.214 69.3293 163.375 77.0266 168.053C81.7088 170.972 87.3132 172.414 93.8754 172.414C100.828 172.414 106.503 170.655 110.866 167.103C113.243 165.204 115.335 162.53 117.144 159.119H148.359C147.543 166.013 143.748 172.977 137.008 180.082C126.544 191.372 111.859 197 93.0241 197C77.4523 197 63.7248 192.252 51.842 182.72C39.9592 173.223 34 157.747 34 136.291C34 116.208 39.3562 100.802 50.1039 90.0741C60.8517 79.3463 74.7919 74 91.9245 74C102.105 74.0352 111.256 75.829 119.415 79.4518ZM73.6923 105.656C69.3648 110.088 66.669 116.067 65.5339 123.594H118.209C117.641 115.539 114.945 109.454 110.05 105.269C105.191 101.118 99.1252 99.008 91.9245 99.008C84.0854 99.0431 78.0198 101.224 73.6923 105.656Z"/><path d="M186.018 156.129C186.656 161.501 188.076 165.328 190.241 167.611C194.038 171.649 201.101 173.65 211.392 173.65C217.426 173.65 222.217 172.772 225.801 170.981C229.35 169.226 231.124 166.557 231.124 163.011C231.124 159.605 229.705 157.042 226.83 155.251C223.955 153.495 213.309 150.44 194.819 146.122C181.511 142.856 172.141 138.783 166.711 133.902C161.282 129.092 158.549 122.14 158.549 113.081C158.549 102.406 162.808 93.2067 171.29 85.517C179.772 77.8273 191.731 74 207.169 74C221.791 74 233.715 76.8792 242.942 82.6377C252.17 88.3962 257.457 98.3683 258.806 112.519H228.214C227.788 108.621 226.688 105.531 224.878 103.284C221.507 99.1758 215.758 97.1393 207.666 97.1393C200.994 97.1393 196.238 98.1576 193.399 100.229C190.56 102.266 189.141 104.689 189.141 107.462C189.141 110.939 190.631 113.432 193.648 115.012C196.664 116.627 207.311 119.436 225.588 123.404C237.761 126.248 246.917 130.531 252.986 136.255C258.983 142.048 262 149.317 262 158.025C262 169.507 257.67 178.847 249.046 186.115C240.422 193.383 227.043 197 208.979 197C190.56 197 176.932 193.173 168.167 185.483C159.401 177.793 155 167.997 155 156.129H186.018Z"/><path d="M269 100.701V78.7924H285.18V46H315.182V78.7924H334V100.701H315.182V162.861C315.182 167.678 315.78 170.675 316.976 171.888C318.172 173.066 321.865 173.673 328.056 173.673C328.97 173.673 329.955 173.672 330.975 173.601C331.995 173.565 333.015 173.53 334 173.423V196.402L319.649 196.938C305.334 197.437 295.521 194.939 290.28 189.373C286.868 185.84 285.18 180.417 285.18 173.066V100.666H269V100.701Z"/><path d="M396.387 122.743C402.064 122.035 406.144 121.15 408.592 120.053C412.992 118.212 415.191 115.31 415.191 111.381C415.191 106.603 413.488 103.311 410.118 101.47C406.747 99.63 401.78 98.7452 395.287 98.7452C387.978 98.7452 382.762 100.515 379.746 104.09C377.582 106.744 376.127 110.284 375.382 114.779H345.862C346.501 104.585 349.374 96.1968 354.484 89.6134C362.609 79.349 376.553 74.2168 396.316 74.2168C409.16 74.2168 420.585 76.7652 430.59 81.8266C440.596 86.888 445.563 96.4445 445.563 110.496V164.013C445.563 167.729 445.634 172.224 445.776 177.498C445.989 181.497 446.592 184.223 447.585 185.639C448.579 187.054 450.105 188.258 452.092 189.178V197H418.81C417.888 194.629 417.249 189.107 416.894 187.019C416.54 184.966 416.256 182.595 416.043 179.94C411.785 184.506 406.889 188.399 401.354 191.62C394.719 195.407 387.233 197.283 378.895 197.283C368.25 197.283 359.451 194.275 352.497 188.222C345.543 182.17 342.065 173.64 342.065 162.597C342.065 148.262 347.636 137.856 358.812 131.45C364.95 127.946 373.963 125.468 385.849 123.946L396.387 122.743ZM415.085 136.971C413.133 138.175 411.147 139.166 409.16 139.909C407.173 140.652 404.441 141.36 400.964 141.997L394.009 143.271C387.481 144.404 382.797 145.82 379.959 147.448C375.134 150.244 372.721 154.562 372.721 160.402C372.721 165.605 374.176 169.393 377.121 171.693C380.065 174.029 383.649 175.162 387.871 175.162C394.541 175.162 400.715 173.251 406.357 169.393C411.998 165.535 414.907 158.526 415.12 148.297V136.971H415.085Z"/><path d="M516.864 34.1447C518.411 34.2533 520.555 34.4344 523.227 34.6515V60.0626C521.539 59.8454 518.657 59.6644 514.685 59.5558C510.677 59.4472 507.9 60.3521 506.389 62.3068C504.877 64.2615 504.104 66.3611 504.104 68.714C504.104 71.0668 504.104 74.3971 504.104 78.777H524V100.785H504.104V197H474.014V100.785H457V78.777H473.592V71.103C473.592 58.3251 475.666 49.529 479.849 44.7146C484.243 37.5474 494.824 34 511.626 34C513.56 34 515.317 34.0361 516.864 34.1447Z"/><path d="M586.758 34.1447C588.327 34.2533 590.504 34.4344 593.215 34.6515V60.0626C591.503 59.8454 588.577 59.6644 584.546 59.5558C580.478 59.4472 577.66 60.3521 576.126 62.3068C574.592 64.2615 573.807 66.3611 573.807 68.714C573.807 71.0668 573.807 74.3971 573.807 78.777H594V100.785H573.807V197H543.268V100.785H526V78.777H542.84V71.103C542.84 58.3251 544.944 49.529 549.19 44.7146C553.649 37.5474 564.388 34 581.442 34C583.44 34 585.188 34.0361 586.758 34.1447Z"/></svg></span></div>
+            <figcaption><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg>Girar ou inclinar.</figcaption>
+          </figure>
+          <figure class="erro">
+            <div class="campo" style="--f:#EC4464" role="img" aria-label="Erro: o logo da estaff pintado de rosa."><span><svg viewBox="34 34 560 163.5" fill="currentColor" aria-hidden="true"><path d="M119.415 79.4518C127.573 83.0746 134.313 88.8078 139.633 96.6162C144.422 103.51 147.543 111.494 148.962 120.569C149.778 125.88 150.133 133.583 149.955 143.572H64.789C65.2501 155.214 69.3293 163.375 77.0266 168.053C81.7088 170.972 87.3132 172.414 93.8754 172.414C100.828 172.414 106.503 170.655 110.866 167.103C113.243 165.204 115.335 162.53 117.144 159.119H148.359C147.543 166.013 143.748 172.977 137.008 180.082C126.544 191.372 111.859 197 93.0241 197C77.4523 197 63.7248 192.252 51.842 182.72C39.9592 173.223 34 157.747 34 136.291C34 116.208 39.3562 100.802 50.1039 90.0741C60.8517 79.3463 74.7919 74 91.9245 74C102.105 74.0352 111.256 75.829 119.415 79.4518ZM73.6923 105.656C69.3648 110.088 66.669 116.067 65.5339 123.594H118.209C117.641 115.539 114.945 109.454 110.05 105.269C105.191 101.118 99.1252 99.008 91.9245 99.008C84.0854 99.0431 78.0198 101.224 73.6923 105.656Z"/><path d="M186.018 156.129C186.656 161.501 188.076 165.328 190.241 167.611C194.038 171.649 201.101 173.65 211.392 173.65C217.426 173.65 222.217 172.772 225.801 170.981C229.35 169.226 231.124 166.557 231.124 163.011C231.124 159.605 229.705 157.042 226.83 155.251C223.955 153.495 213.309 150.44 194.819 146.122C181.511 142.856 172.141 138.783 166.711 133.902C161.282 129.092 158.549 122.14 158.549 113.081C158.549 102.406 162.808 93.2067 171.29 85.517C179.772 77.8273 191.731 74 207.169 74C221.791 74 233.715 76.8792 242.942 82.6377C252.17 88.3962 257.457 98.3683 258.806 112.519H228.214C227.788 108.621 226.688 105.531 224.878 103.284C221.507 99.1758 215.758 97.1393 207.666 97.1393C200.994 97.1393 196.238 98.1576 193.399 100.229C190.56 102.266 189.141 104.689 189.141 107.462C189.141 110.939 190.631 113.432 193.648 115.012C196.664 116.627 207.311 119.436 225.588 123.404C237.761 126.248 246.917 130.531 252.986 136.255C258.983 142.048 262 149.317 262 158.025C262 169.507 257.67 178.847 249.046 186.115C240.422 193.383 227.043 197 208.979 197C190.56 197 176.932 193.173 168.167 185.483C159.401 177.793 155 167.997 155 156.129H186.018Z"/><path d="M269 100.701V78.7924H285.18V46H315.182V78.7924H334V100.701H315.182V162.861C315.182 167.678 315.78 170.675 316.976 171.888C318.172 173.066 321.865 173.673 328.056 173.673C328.97 173.673 329.955 173.672 330.975 173.601C331.995 173.565 333.015 173.53 334 173.423V196.402L319.649 196.938C305.334 197.437 295.521 194.939 290.28 189.373C286.868 185.84 285.18 180.417 285.18 173.066V100.666H269V100.701Z"/><path d="M396.387 122.743C402.064 122.035 406.144 121.15 408.592 120.053C412.992 118.212 415.191 115.31 415.191 111.381C415.191 106.603 413.488 103.311 410.118 101.47C406.747 99.63 401.78 98.7452 395.287 98.7452C387.978 98.7452 382.762 100.515 379.746 104.09C377.582 106.744 376.127 110.284 375.382 114.779H345.862C346.501 104.585 349.374 96.1968 354.484 89.6134C362.609 79.349 376.553 74.2168 396.316 74.2168C409.16 74.2168 420.585 76.7652 430.59 81.8266C440.596 86.888 445.563 96.4445 445.563 110.496V164.013C445.563 167.729 445.634 172.224 445.776 177.498C445.989 181.497 446.592 184.223 447.585 185.639C448.579 187.054 450.105 188.258 452.092 189.178V197H418.81C417.888 194.629 417.249 189.107 416.894 187.019C416.54 184.966 416.256 182.595 416.043 179.94C411.785 184.506 406.889 188.399 401.354 191.62C394.719 195.407 387.233 197.283 378.895 197.283C368.25 197.283 359.451 194.275 352.497 188.222C345.543 182.17 342.065 173.64 342.065 162.597C342.065 148.262 347.636 137.856 358.812 131.45C364.95 127.946 373.963 125.468 385.849 123.946L396.387 122.743ZM415.085 136.971C413.133 138.175 411.147 139.166 409.16 139.909C407.173 140.652 404.441 141.36 400.964 141.997L394.009 143.271C387.481 144.404 382.797 145.82 379.959 147.448C375.134 150.244 372.721 154.562 372.721 160.402C372.721 165.605 374.176 169.393 377.121 171.693C380.065 174.029 383.649 175.162 387.871 175.162C394.541 175.162 400.715 173.251 406.357 169.393C411.998 165.535 414.907 158.526 415.12 148.297V136.971H415.085Z"/><path d="M516.864 34.1447C518.411 34.2533 520.555 34.4344 523.227 34.6515V60.0626C521.539 59.8454 518.657 59.6644 514.685 59.5558C510.677 59.4472 507.9 60.3521 506.389 62.3068C504.877 64.2615 504.104 66.3611 504.104 68.714C504.104 71.0668 504.104 74.3971 504.104 78.777H524V100.785H504.104V197H474.014V100.785H457V78.777H473.592V71.103C473.592 58.3251 475.666 49.529 479.849 44.7146C484.243 37.5474 494.824 34 511.626 34C513.56 34 515.317 34.0361 516.864 34.1447Z"/><path d="M586.758 34.1447C588.327 34.2533 590.504 34.4344 593.215 34.6515V60.0626C591.503 59.8454 588.577 59.6644 584.546 59.5558C580.478 59.4472 577.66 60.3521 576.126 62.3068C574.592 64.2615 573.807 66.3611 573.807 68.714C573.807 71.0668 573.807 74.3971 573.807 78.777H594V100.785H573.807V197H543.268V100.785H526V78.777H542.84V71.103C542.84 58.3251 544.944 49.529 549.19 44.7146C553.649 37.5474 564.388 34 581.442 34C583.44 34 585.188 34.0361 586.758 34.1447Z"/></svg></span></div>
+            <figcaption><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg>Pintar de rosa, de azul royal ou de qualquer cor que não seja navy, bege ou branco.</figcaption>
+          </figure>
+          <figure class="erro">
+            <div class="campo" style="--f:#142444" role="img" aria-label="Erro: o logo da estaff em navy sobre azul royal."><span style="--b:#0933A3"><svg viewBox="34 34 560 163.5" fill="currentColor" aria-hidden="true"><path d="M119.415 79.4518C127.573 83.0746 134.313 88.8078 139.633 96.6162C144.422 103.51 147.543 111.494 148.962 120.569C149.778 125.88 150.133 133.583 149.955 143.572H64.789C65.2501 155.214 69.3293 163.375 77.0266 168.053C81.7088 170.972 87.3132 172.414 93.8754 172.414C100.828 172.414 106.503 170.655 110.866 167.103C113.243 165.204 115.335 162.53 117.144 159.119H148.359C147.543 166.013 143.748 172.977 137.008 180.082C126.544 191.372 111.859 197 93.0241 197C77.4523 197 63.7248 192.252 51.842 182.72C39.9592 173.223 34 157.747 34 136.291C34 116.208 39.3562 100.802 50.1039 90.0741C60.8517 79.3463 74.7919 74 91.9245 74C102.105 74.0352 111.256 75.829 119.415 79.4518ZM73.6923 105.656C69.3648 110.088 66.669 116.067 65.5339 123.594H118.209C117.641 115.539 114.945 109.454 110.05 105.269C105.191 101.118 99.1252 99.008 91.9245 99.008C84.0854 99.0431 78.0198 101.224 73.6923 105.656Z"/><path d="M186.018 156.129C186.656 161.501 188.076 165.328 190.241 167.611C194.038 171.649 201.101 173.65 211.392 173.65C217.426 173.65 222.217 172.772 225.801 170.981C229.35 169.226 231.124 166.557 231.124 163.011C231.124 159.605 229.705 157.042 226.83 155.251C223.955 153.495 213.309 150.44 194.819 146.122C181.511 142.856 172.141 138.783 166.711 133.902C161.282 129.092 158.549 122.14 158.549 113.081C158.549 102.406 162.808 93.2067 171.29 85.517C179.772 77.8273 191.731 74 207.169 74C221.791 74 233.715 76.8792 242.942 82.6377C252.17 88.3962 257.457 98.3683 258.806 112.519H228.214C227.788 108.621 226.688 105.531 224.878 103.284C221.507 99.1758 215.758 97.1393 207.666 97.1393C200.994 97.1393 196.238 98.1576 193.399 100.229C190.56 102.266 189.141 104.689 189.141 107.462C189.141 110.939 190.631 113.432 193.648 115.012C196.664 116.627 207.311 119.436 225.588 123.404C237.761 126.248 246.917 130.531 252.986 136.255C258.983 142.048 262 149.317 262 158.025C262 169.507 257.67 178.847 249.046 186.115C240.422 193.383 227.043 197 208.979 197C190.56 197 176.932 193.173 168.167 185.483C159.401 177.793 155 167.997 155 156.129H186.018Z"/><path d="M269 100.701V78.7924H285.18V46H315.182V78.7924H334V100.701H315.182V162.861C315.182 167.678 315.78 170.675 316.976 171.888C318.172 173.066 321.865 173.673 328.056 173.673C328.97 173.673 329.955 173.672 330.975 173.601C331.995 173.565 333.015 173.53 334 173.423V196.402L319.649 196.938C305.334 197.437 295.521 194.939 290.28 189.373C286.868 185.84 285.18 180.417 285.18 173.066V100.666H269V100.701Z"/><path d="M396.387 122.743C402.064 122.035 406.144 121.15 408.592 120.053C412.992 118.212 415.191 115.31 415.191 111.381C415.191 106.603 413.488 103.311 410.118 101.47C406.747 99.63 401.78 98.7452 395.287 98.7452C387.978 98.7452 382.762 100.515 379.746 104.09C377.582 106.744 376.127 110.284 375.382 114.779H345.862C346.501 104.585 349.374 96.1968 354.484 89.6134C362.609 79.349 376.553 74.2168 396.316 74.2168C409.16 74.2168 420.585 76.7652 430.59 81.8266C440.596 86.888 445.563 96.4445 445.563 110.496V164.013C445.563 167.729 445.634 172.224 445.776 177.498C445.989 181.497 446.592 184.223 447.585 185.639C448.579 187.054 450.105 188.258 452.092 189.178V197H418.81C417.888 194.629 417.249 189.107 416.894 187.019C416.54 184.966 416.256 182.595 416.043 179.94C411.785 184.506 406.889 188.399 401.354 191.62C394.719 195.407 387.233 197.283 378.895 197.283C368.25 197.283 359.451 194.275 352.497 188.222C345.543 182.17 342.065 173.64 342.065 162.597C342.065 148.262 347.636 137.856 358.812 131.45C364.95 127.946 373.963 125.468 385.849 123.946L396.387 122.743ZM415.085 136.971C413.133 138.175 411.147 139.166 409.16 139.909C407.173 140.652 404.441 141.36 400.964 141.997L394.009 143.271C387.481 144.404 382.797 145.82 379.959 147.448C375.134 150.244 372.721 154.562 372.721 160.402C372.721 165.605 374.176 169.393 377.121 171.693C380.065 174.029 383.649 175.162 387.871 175.162C394.541 175.162 400.715 173.251 406.357 169.393C411.998 165.535 414.907 158.526 415.12 148.297V136.971H415.085Z"/><path d="M516.864 34.1447C518.411 34.2533 520.555 34.4344 523.227 34.6515V60.0626C521.539 59.8454 518.657 59.6644 514.685 59.5558C510.677 59.4472 507.9 60.3521 506.389 62.3068C504.877 64.2615 504.104 66.3611 504.104 68.714C504.104 71.0668 504.104 74.3971 504.104 78.777H524V100.785H504.104V197H474.014V100.785H457V78.777H473.592V71.103C473.592 58.3251 475.666 49.529 479.849 44.7146C484.243 37.5474 494.824 34 511.626 34C513.56 34 515.317 34.0361 516.864 34.1447Z"/><path d="M586.758 34.1447C588.327 34.2533 590.504 34.4344 593.215 34.6515V60.0626C591.503 59.8454 588.577 59.6644 584.546 59.5558C580.478 59.4472 577.66 60.3521 576.126 62.3068C574.592 64.2615 573.807 66.3611 573.807 68.714C573.807 71.0668 573.807 74.3971 573.807 78.777H594V100.785H573.807V197H543.268V100.785H526V78.777H542.84V71.103C542.84 58.3251 544.944 49.529 549.19 44.7146C553.649 37.5474 564.388 34 581.442 34C583.44 34 585.188 34.0361 586.758 34.1447Z"/></svg></span></div>
+            <figcaption><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg>Colocar o logo navy sobre azul royal. Um azul não vai sobre o outro.</figcaption>
+          </figure>
+          <figure class="erro">
+            <div class="campo" style="--f:#ECD4A4" role="img" aria-label="Erro: o logo da estaff em bege sobre fundo claro."><span style="--b:#F8F8F8"><svg viewBox="34 34 560 163.5" fill="currentColor" aria-hidden="true"><path d="M119.415 79.4518C127.573 83.0746 134.313 88.8078 139.633 96.6162C144.422 103.51 147.543 111.494 148.962 120.569C149.778 125.88 150.133 133.583 149.955 143.572H64.789C65.2501 155.214 69.3293 163.375 77.0266 168.053C81.7088 170.972 87.3132 172.414 93.8754 172.414C100.828 172.414 106.503 170.655 110.866 167.103C113.243 165.204 115.335 162.53 117.144 159.119H148.359C147.543 166.013 143.748 172.977 137.008 180.082C126.544 191.372 111.859 197 93.0241 197C77.4523 197 63.7248 192.252 51.842 182.72C39.9592 173.223 34 157.747 34 136.291C34 116.208 39.3562 100.802 50.1039 90.0741C60.8517 79.3463 74.7919 74 91.9245 74C102.105 74.0352 111.256 75.829 119.415 79.4518ZM73.6923 105.656C69.3648 110.088 66.669 116.067 65.5339 123.594H118.209C117.641 115.539 114.945 109.454 110.05 105.269C105.191 101.118 99.1252 99.008 91.9245 99.008C84.0854 99.0431 78.0198 101.224 73.6923 105.656Z"/><path d="M186.018 156.129C186.656 161.501 188.076 165.328 190.241 167.611C194.038 171.649 201.101 173.65 211.392 173.65C217.426 173.65 222.217 172.772 225.801 170.981C229.35 169.226 231.124 166.557 231.124 163.011C231.124 159.605 229.705 157.042 226.83 155.251C223.955 153.495 213.309 150.44 194.819 146.122C181.511 142.856 172.141 138.783 166.711 133.902C161.282 129.092 158.549 122.14 158.549 113.081C158.549 102.406 162.808 93.2067 171.29 85.517C179.772 77.8273 191.731 74 207.169 74C221.791 74 233.715 76.8792 242.942 82.6377C252.17 88.3962 257.457 98.3683 258.806 112.519H228.214C227.788 108.621 226.688 105.531 224.878 103.284C221.507 99.1758 215.758 97.1393 207.666 97.1393C200.994 97.1393 196.238 98.1576 193.399 100.229C190.56 102.266 189.141 104.689 189.141 107.462C189.141 110.939 190.631 113.432 193.648 115.012C196.664 116.627 207.311 119.436 225.588 123.404C237.761 126.248 246.917 130.531 252.986 136.255C258.983 142.048 262 149.317 262 158.025C262 169.507 257.67 178.847 249.046 186.115C240.422 193.383 227.043 197 208.979 197C190.56 197 176.932 193.173 168.167 185.483C159.401 177.793 155 167.997 155 156.129H186.018Z"/><path d="M269 100.701V78.7924H285.18V46H315.182V78.7924H334V100.701H315.182V162.861C315.182 167.678 315.78 170.675 316.976 171.888C318.172 173.066 321.865 173.673 328.056 173.673C328.97 173.673 329.955 173.672 330.975 173.601C331.995 173.565 333.015 173.53 334 173.423V196.402L319.649 196.938C305.334 197.437 295.521 194.939 290.28 189.373C286.868 185.84 285.18 180.417 285.18 173.066V100.666H269V100.701Z"/><path d="M396.387 122.743C402.064 122.035 406.144 121.15 408.592 120.053C412.992 118.212 415.191 115.31 415.191 111.381C415.191 106.603 413.488 103.311 410.118 101.47C406.747 99.63 401.78 98.7452 395.287 98.7452C387.978 98.7452 382.762 100.515 379.746 104.09C377.582 106.744 376.127 110.284 375.382 114.779H345.862C346.501 104.585 349.374 96.1968 354.484 89.6134C362.609 79.349 376.553 74.2168 396.316 74.2168C409.16 74.2168 420.585 76.7652 430.59 81.8266C440.596 86.888 445.563 96.4445 445.563 110.496V164.013C445.563 167.729 445.634 172.224 445.776 177.498C445.989 181.497 446.592 184.223 447.585 185.639C448.579 187.054 450.105 188.258 452.092 189.178V197H418.81C417.888 194.629 417.249 189.107 416.894 187.019C416.54 184.966 416.256 182.595 416.043 179.94C411.785 184.506 406.889 188.399 401.354 191.62C394.719 195.407 387.233 197.283 378.895 197.283C368.25 197.283 359.451 194.275 352.497 188.222C345.543 182.17 342.065 173.64 342.065 162.597C342.065 148.262 347.636 137.856 358.812 131.45C364.95 127.946 373.963 125.468 385.849 123.946L396.387 122.743ZM415.085 136.971C413.133 138.175 411.147 139.166 409.16 139.909C407.173 140.652 404.441 141.36 400.964 141.997L394.009 143.271C387.481 144.404 382.797 145.82 379.959 147.448C375.134 150.244 372.721 154.562 372.721 160.402C372.721 165.605 374.176 169.393 377.121 171.693C380.065 174.029 383.649 175.162 387.871 175.162C394.541 175.162 400.715 173.251 406.357 169.393C411.998 165.535 414.907 158.526 415.12 148.297V136.971H415.085Z"/><path d="M516.864 34.1447C518.411 34.2533 520.555 34.4344 523.227 34.6515V60.0626C521.539 59.8454 518.657 59.6644 514.685 59.5558C510.677 59.4472 507.9 60.3521 506.389 62.3068C504.877 64.2615 504.104 66.3611 504.104 68.714C504.104 71.0668 504.104 74.3971 504.104 78.777H524V100.785H504.104V197H474.014V100.785H457V78.777H473.592V71.103C473.592 58.3251 475.666 49.529 479.849 44.7146C484.243 37.5474 494.824 34 511.626 34C513.56 34 515.317 34.0361 516.864 34.1447Z"/><path d="M586.758 34.1447C588.327 34.2533 590.504 34.4344 593.215 34.6515V60.0626C591.503 59.8454 588.577 59.6644 584.546 59.5558C580.478 59.4472 577.66 60.3521 576.126 62.3068C574.592 64.2615 573.807 66.3611 573.807 68.714C573.807 71.0668 573.807 74.3971 573.807 78.777H594V100.785H573.807V197H543.268V100.785H526V78.777H542.84V71.103C542.84 58.3251 544.944 49.529 549.19 44.7146C553.649 37.5474 564.388 34 581.442 34C583.44 34 585.188 34.0361 586.758 34.1447Z"/></svg></span></div>
+            <figcaption><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg>Colocar o logo bege sobre fundo claro.</figcaption>
+          </figure>
+          <figure class="erro erro-efeito">
+            <div class="campo" role="img" aria-label="Erro: o logo da estaff com contorno e sombra."><span><svg viewBox="34 34 560 163.5" fill="currentColor" aria-hidden="true"><path d="M119.415 79.4518C127.573 83.0746 134.313 88.8078 139.633 96.6162C144.422 103.51 147.543 111.494 148.962 120.569C149.778 125.88 150.133 133.583 149.955 143.572H64.789C65.2501 155.214 69.3293 163.375 77.0266 168.053C81.7088 170.972 87.3132 172.414 93.8754 172.414C100.828 172.414 106.503 170.655 110.866 167.103C113.243 165.204 115.335 162.53 117.144 159.119H148.359C147.543 166.013 143.748 172.977 137.008 180.082C126.544 191.372 111.859 197 93.0241 197C77.4523 197 63.7248 192.252 51.842 182.72C39.9592 173.223 34 157.747 34 136.291C34 116.208 39.3562 100.802 50.1039 90.0741C60.8517 79.3463 74.7919 74 91.9245 74C102.105 74.0352 111.256 75.829 119.415 79.4518ZM73.6923 105.656C69.3648 110.088 66.669 116.067 65.5339 123.594H118.209C117.641 115.539 114.945 109.454 110.05 105.269C105.191 101.118 99.1252 99.008 91.9245 99.008C84.0854 99.0431 78.0198 101.224 73.6923 105.656Z"/><path d="M186.018 156.129C186.656 161.501 188.076 165.328 190.241 167.611C194.038 171.649 201.101 173.65 211.392 173.65C217.426 173.65 222.217 172.772 225.801 170.981C229.35 169.226 231.124 166.557 231.124 163.011C231.124 159.605 229.705 157.042 226.83 155.251C223.955 153.495 213.309 150.44 194.819 146.122C181.511 142.856 172.141 138.783 166.711 133.902C161.282 129.092 158.549 122.14 158.549 113.081C158.549 102.406 162.808 93.2067 171.29 85.517C179.772 77.8273 191.731 74 207.169 74C221.791 74 233.715 76.8792 242.942 82.6377C252.17 88.3962 257.457 98.3683 258.806 112.519H228.214C227.788 108.621 226.688 105.531 224.878 103.284C221.507 99.1758 215.758 97.1393 207.666 97.1393C200.994 97.1393 196.238 98.1576 193.399 100.229C190.56 102.266 189.141 104.689 189.141 107.462C189.141 110.939 190.631 113.432 193.648 115.012C196.664 116.627 207.311 119.436 225.588 123.404C237.761 126.248 246.917 130.531 252.986 136.255C258.983 142.048 262 149.317 262 158.025C262 169.507 257.67 178.847 249.046 186.115C240.422 193.383 227.043 197 208.979 197C190.56 197 176.932 193.173 168.167 185.483C159.401 177.793 155 167.997 155 156.129H186.018Z"/><path d="M269 100.701V78.7924H285.18V46H315.182V78.7924H334V100.701H315.182V162.861C315.182 167.678 315.78 170.675 316.976 171.888C318.172 173.066 321.865 173.673 328.056 173.673C328.97 173.673 329.955 173.672 330.975 173.601C331.995 173.565 333.015 173.53 334 173.423V196.402L319.649 196.938C305.334 197.437 295.521 194.939 290.28 189.373C286.868 185.84 285.18 180.417 285.18 173.066V100.666H269V100.701Z"/><path d="M396.387 122.743C402.064 122.035 406.144 121.15 408.592 120.053C412.992 118.212 415.191 115.31 415.191 111.381C415.191 106.603 413.488 103.311 410.118 101.47C406.747 99.63 401.78 98.7452 395.287 98.7452C387.978 98.7452 382.762 100.515 379.746 104.09C377.582 106.744 376.127 110.284 375.382 114.779H345.862C346.501 104.585 349.374 96.1968 354.484 89.6134C362.609 79.349 376.553 74.2168 396.316 74.2168C409.16 74.2168 420.585 76.7652 430.59 81.8266C440.596 86.888 445.563 96.4445 445.563 110.496V164.013C445.563 167.729 445.634 172.224 445.776 177.498C445.989 181.497 446.592 184.223 447.585 185.639C448.579 187.054 450.105 188.258 452.092 189.178V197H418.81C417.888 194.629 417.249 189.107 416.894 187.019C416.54 184.966 416.256 182.595 416.043 179.94C411.785 184.506 406.889 188.399 401.354 191.62C394.719 195.407 387.233 197.283 378.895 197.283C368.25 197.283 359.451 194.275 352.497 188.222C345.543 182.17 342.065 173.64 342.065 162.597C342.065 148.262 347.636 137.856 358.812 131.45C364.95 127.946 373.963 125.468 385.849 123.946L396.387 122.743ZM415.085 136.971C413.133 138.175 411.147 139.166 409.16 139.909C407.173 140.652 404.441 141.36 400.964 141.997L394.009 143.271C387.481 144.404 382.797 145.82 379.959 147.448C375.134 150.244 372.721 154.562 372.721 160.402C372.721 165.605 374.176 169.393 377.121 171.693C380.065 174.029 383.649 175.162 387.871 175.162C394.541 175.162 400.715 173.251 406.357 169.393C411.998 165.535 414.907 158.526 415.12 148.297V136.971H415.085Z"/><path d="M516.864 34.1447C518.411 34.2533 520.555 34.4344 523.227 34.6515V60.0626C521.539 59.8454 518.657 59.6644 514.685 59.5558C510.677 59.4472 507.9 60.3521 506.389 62.3068C504.877 64.2615 504.104 66.3611 504.104 68.714C504.104 71.0668 504.104 74.3971 504.104 78.777H524V100.785H504.104V197H474.014V100.785H457V78.777H473.592V71.103C473.592 58.3251 475.666 49.529 479.849 44.7146C484.243 37.5474 494.824 34 511.626 34C513.56 34 515.317 34.0361 516.864 34.1447Z"/><path d="M586.758 34.1447C588.327 34.2533 590.504 34.4344 593.215 34.6515V60.0626C591.503 59.8454 588.577 59.6644 584.546 59.5558C580.478 59.4472 577.66 60.3521 576.126 62.3068C574.592 64.2615 573.807 66.3611 573.807 68.714C573.807 71.0668 573.807 74.3971 573.807 78.777H594V100.785H573.807V197H543.268V100.785H526V78.777H542.84V71.103C542.84 58.3251 544.944 49.529 549.19 44.7146C553.649 37.5474 564.388 34 581.442 34C583.44 34 585.188 34.0361 586.758 34.1447Z"/></svg></span></div>
+            <figcaption><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg>Aplicar sombra, contorno ou efeito.</figcaption>
+          </figure>
         </div>
       </div>
     </div>
@@ -760,7 +1404,7 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
       </button>
       <button class="cor cor-g" type="button" data-copiar="#EC4464" data-nome="Rosa">
         <span class="tinta" style="--c:#EC4464"></span>
-        <span class="cor-info"><span class="cor-n"><b>Rosa</b><span class="cp"><i>Copiado</i><svg class="ic i-cp" aria-hidden="true"><use href="#i-copiar"/></svg><svg class="ic i-ok" aria-hidden="true"><use href="#i-ok"/></svg></span></span><span class="cor-cod num"><em>#EC4464</em><span>RGB 236, 68, 100</span></span><small>A cor do profissional e do destaque. Em peça para o profissional, pode ser o campo.</small></span>
+        <span class="cor-info"><span class="cor-n"><b>Rosa</b><span class="cp"><i>Copiado</i><svg class="ic i-cp" aria-hidden="true"><use href="#i-copiar"/></svg><svg class="ic i-ok" aria-hidden="true"><use href="#i-ok"/></svg></span></span><span class="cor-cod num"><em>#EC4464</em><span>RGB 236, 68, 100</span></span><small>A cor do profissional e do destaque. Em peça para o profissional, pode ser o campo, com logo e texto em branco. Sobre o rosa, o texto é sempre grande e pesado.</small></span>
       </button>
       <button class="cor" type="button" data-copiar="#030F30" data-nome="Navy profundo">
         <span class="tinta" style="--c:#030F30"></span>
@@ -780,7 +1424,7 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
       </button>
     </div>
 
-    <div class="bloco">
+    <div class="bloco" id="cores-bege">
       <div class="bloco-h"><h3>Bege institucional</h3><p class="nota">Recomendado para peça e bloco institucional, com letra navy.</p></div>
       <div class="g bege-i">
         <button class="cor" type="button" data-copiar="#ECD4A4" data-nome="Bege institucional">
@@ -799,7 +1443,7 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
       </div>
     </div>
 
-    <div class="bloco">
+    <div class="bloco" id="cores-royal">
       <div class="bloco-h"><h3>Azul royal</h3><p class="nota">O segundo azul, para fundo de peça de social.</p></div>
       <div class="g royal">
         <button class="cor" type="button" data-copiar="#0933A3" data-nome="Azul royal">
@@ -828,7 +1472,7 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
       </div>
     </div>
 
-    <div class="bloco">
+    <div class="bloco" id="cores-apresentacao">
       <div class="bloco-h"><h3>Tons de apresentação</h3><p class="nota">Valem em apresentação, ao lado do navy, do bege e do rosa.</p></div>
       <div class="apoio-lista">
         <button class="tom" type="button" data-copiar="#F6EFDE" data-nome="Creme"><i style="--c:#F6EFDE"></i><b>Creme</b><span class="num">#F6EFDE</span><small>Fundo do slide de conteúdo e do slide de número.</small></button>
@@ -837,7 +1481,7 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
       </div>
     </div>
 
-    <div class="g dupla">
+    <div class="g dupla" id="cores-contraste">
       <header>
         <h3>Contraste</h3>
         <p>A razão de contraste diz se o texto se lê. Texto corrido pede 4,5:1 ou mais. Texto grande pede 3:1 ou mais. Em apresentação, o rosa vale também em rótulo e em legenda curta, e o cobre vale no numeral de seção.</p>
@@ -970,7 +1614,7 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
       </ul>
     </div>
 
-    <div class="bloco">
+    <div class="bloco" id="tipografia-escala">
       <div class="bloco-h"><h3>Escala</h3><p class="nota num">Oito níveis da DM Sans, no tamanho real. Em tela de celular, Abertura, Título e Destaque caem para 40, 34 e 24 px.</p></div>
       <table class="escala">
         <thead><tr><th scope="col">Nível</th><th scope="col">Amostra</th><th scope="col">Regra de uso</th></tr></thead>
@@ -1003,6 +1647,82 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
         </tbody>
       </table>
     </div>
+  </div>
+</section>
+
+<!-- fotografia -->
+<div class="w linha"></div>
+<section id="fotografia" class="sec" data-sec>
+  <div class="w">
+    <header class="g sec-h">
+      <h2>Fotografia</h2>
+      <p>A foto da estaff mostra a hospitalidade como ela é no Brasil: gente trabalhando em bar, restaurante, hotel e evento.</p>
+    </header>
+
+    <div class="foto-bloco" id="foto-serie">
+      <div class="bloco-h"><h3>A série</h3><p class="nota">Fotos geradas, feitas para mostrar a direção.</p></div>
+      <div class="foto-serie">
+        <figure class="larga"><img src="img/fotos/almoco-de-bairro.webp" alt="Imagem gerada. Em um restaurante de bairro cheio, na hora do almoço, com luz do dia, uma garçonete de avental navy entrega dois pratos feitos em uma mesa." width="1400" height="933" loading="lazy"><figcaption>Almoço de bairro</figcaption></figure>
+        <figure class="larga"><img src="img/fotos/bar-a-noite.webp" alt="Imagem gerada. Em um bar cheio, à noite, um garçom de avental navy atravessa o ambiente com uma bandeja de chopes. Uma faixa de luz rosa ilumina as garrafas ao fundo, e dois tubos de luz azul marcam a entrada." width="1400" height="933" loading="lazy"><figcaption>Bar à noite</figcaption></figure>
+        <figure><img src="img/fotos/cozinha.webp" alt="Imagem gerada. Em uma cozinha profissional, um cozinheiro de bandana e avental navy salteia carne e legumes na frigideira, sobre a chama azul do fogão. Ao fundo, uma lâmpada rosa aquece os pratos prontos." width="1000" height="1250" loading="lazy"><figcaption>Cozinha</figcaption></figure>
+        <figure><img src="img/fotos/balcao.webp" alt="Imagem gerada. No balcão de um bar cheio, à noite, uma bartender de avental navy coa um coquetel da coqueteleira para o copo. Uma faixa de luz rosa ilumina as garrafas atrás dela." width="1000" height="1250" loading="lazy"><figcaption>Balcão</figcaption></figure>
+        <figure><img src="img/fotos/hotel.webp" alt="Imagem gerada. No café da manhã de um hotel, com luz do dia, uma atendente de avental navy põe um cesto de pão de queijo no bufê, ao lado de uma travessa de frutas." width="1000" height="1250" loading="lazy"><figcaption>Café da manhã de hotel</figcaption></figure>
+        <figure><img src="img/fotos/recepcao.webp" alt="Imagem gerada. Na porta de um bar cheio, à noite, uma recepcionista de camisa navy, com uma prancheta, mostra a entrada a três pessoas. Sobre a porta, dois tubos de luz rosa." width="1000" height="1250" loading="lazy"><figcaption>Recepção</figcaption></figure>
+        <figure><img src="img/fotos/evento.webp" alt="Imagem gerada. Em um evento à noite, um garçom de avental navy atravessa a festa com uma bandeja de copos com gelo e limão. Ao fundo, o palco tem refletores em rosa e em azul." width="1000" height="1250" loading="lazy"><figcaption>Evento</figcaption></figure>
+      </div>
+    </div>
+
+    <article class="g ficha" id="foto-mostra">
+      <header><h3>O que a foto mostra</h3></header>
+      <div>
+        <dl class="regras regras-largas regras-ficha">
+          <div><dt>Quem</dt><dd>Profissionais da hospitalidade em serviço e as equipes das empresas.</dd></div>
+          <div><dt>Onde</dt><dd>Bar, restaurante, hotel e evento no Brasil. O lugar parece um lugar onde a pessoa trabalha de verdade.</dd></div>
+          <div><dt>Como</dt><dd>A pessoa aparece no que faz, com o mesmo respeito por quem trabalha que a voz da marca tem.</dd></div>
+          <div><dt>Produto</dt><dd>Quando a peça mostra o app, o site ou o portal, a tela é a tela real.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="g ficha" id="foto-origem">
+      <header><h3>De onde vem a foto</h3></header>
+      <div>
+        <dl class="regras regras-largas regras-ficha">
+          <div><dt>Origem</dt><dd>Produção própria ou banco de imagens com licença.</dd></div>
+          <div><dt>Autorização</dt><dd>Foto de cliente e de profissional só entra com autorização.</dd></div>
+          <div><dt>Imagem gerada</dt><dd>Vale para mostrar a direção, como na série desta seção. Nunca é apresentada como cliente ou como profissional real.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="g ficha" id="foto-peca">
+      <header><h3>Na peça</h3></header>
+      <div>
+        <dl class="regras regras-largas regras-ficha">
+          <div><dt>Texto</dt><dd>O texto fica fora da foto. Sem véu escuro sobre a foto para segurar título.</dd></div>
+          <div><dt>Recorte</dt><dd>Recorte só de objeto e de detalhe, como a mão com o celular e o computador com o site. Pessoa inteira não é recortada do fundo.</dd></div>
+          <div><dt>Cor</dt><dd>Gente e lugar ficam com a cor natural. À noite, a luz do próprio lugar pode trazer o rosa e o azul da marca, em detalhe, sem banhar a cena. Na peça, as cores da marca ficam no fundo, no texto e no grafismo.</dd></div>
+          <div><dt>Em fundo royal</dt><dd>O recorte pode ir em preto e branco, com retícula.</dd></div>
+        </dl>
+        <div class="foto-par">
+          <figure class="peca">
+            <div class="arte"><img src="img/instagram-2025-12_empresa-escolher-candidatos.jpg" alt="Peça real do Instagram da estaff, em fundo branco. Uma mão segura um celular com a tela de escolha dos candidatos do app. A mão e o celular aparecem recortados, com a cor natural. O título e o texto ficam acima da foto." width="1080" height="1080" loading="lazy"></div>
+            <figcaption>
+              <div class="cap-h"><b>Em fundo branco</b><span>Instagram, dezembro de 2025</span></div>
+              <p>A mão com o celular é recorte de detalhe e fica com a cor natural. O texto fica fora da foto, e a tela é a tela real.</p>
+            </figcaption>
+          </figure>
+          <figure class="peca">
+            <div class="arte"><img src="img/instagram-2026-12_descricao-da-vaga.jpg" alt="Peça real do Instagram da estaff, em fundo azul royal, com logo e texto em branco. À direita, uma mão segura um celular com os detalhes de uma vaga no app. A mão e o celular aparecem recortados, em preto e branco, com retícula. O título e o texto ficam à esquerda, fora da foto." width="1080" height="1080" loading="lazy"></div>
+            <figcaption>
+              <div class="cap-h"><b>Em fundo royal</b><span>Instagram, dezembro de 2026</span></div>
+              <p>A mão com o celular vai em preto e branco, com retícula. O texto fica fora da foto, e a tela é a tela real.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <p class="nota">As duas peças aparecem em <a href="#aplicacoes">Aplicações</a>.</p>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -1120,7 +1840,7 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
 
   <div class="sec fundo">
     <div class="w">
-    <div class="g convive convive-a">
+    <div class="g convive convive-a" id="aplicacoes-pecas">
       <div class="convive-txt">
         <h3>Para a empresa</h3>
         <p>A arte usa a tela do app, o grafismo fica nas cores da marca e o logo vai em navy sobre branco.</p>
@@ -1181,7 +1901,7 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
     <div class="w">
       <header class="g sec-h">
         <h2>Produto</h2>
-        <p>Nas telas do produto, a marca tem dois temas, feitos com a mesma paleta. O tema claro vale no site e no portal do cliente. O tema escuro vale no admin.</p>
+        <p>Nas telas do produto, a marca tem dois temas, feitos com a mesma paleta. O tema claro vale no site e no portal do cliente. O tema escuro vale no admin. No app, cada lado tem a sua cor de frente: rosa para o profissional e navy para a empresa.</p>
       </header>
 
       <div class="g palco palco-a">
@@ -1201,6 +1921,38 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
             <img src="img/superficies/site_inicio-1440.webp" alt="Página inicial do site da estaff, no computador. O logo vai em navy, no alto, à esquerda. O título diz Conectando quem faz a hospitalidade acontecer, com a palavra hospitalidade em rosa. Abaixo, o botão Encontrar Profissionais, em rosa com letra branca, e o botão Quero Trabalhar, com contorno navy. No alto, à direita, o botão Baixar App, em navy com letra bege." width="1428" height="893" loading="lazy">
           </div>
           <div class="cel"><img src="img/superficies/site_inicio-390.webp" alt="A mesma página inicial no celular, com o logo em navy, o mesmo título e os dois botões, um embaixo do outro." width="780" height="1688" loading="lazy"></div>
+        </div>
+      </div>
+
+      <div class="g palco palco-b">
+        <div class="palco-txt">
+          <h3>App do profissional</h3>
+          <p>No app do profissional, o rosa é a cor da frente: faz o cabeçalho, com o título em branco, e marca o link e o ícone.</p>
+          <dl class="receita">
+            <div><dt>Telas</dt><dd>Vagas, calendário e <span class="num">check-in</span>.</dd></div>
+            <div><dt>Para quem</dt><dd>O profissional.</dd></div>
+          </dl>
+        </div>
+        <div class="palco-fig fig-app">
+          <div class="cel"><img src="img/telas/app-profissional_vagas.webp" alt="Tela real do app do profissional: lista de vagas. O cabeçalho é rosa, com o título Vagas gerais em branco. Abaixo, cartões brancos mostram a empresa, a função, o valor, a data e o horário de cada vaga." width="590" height="1279" loading="lazy"></div>
+          <div class="cel"><img src="img/telas/app-profissional_calendario.webp" alt="Tela real do app do profissional: calendário. O cabeçalho é rosa, com o título em branco. O dia do trabalho aparece marcado em rosa, e um cartão mostra a função, a empresa, o valor, a data e o horário." width="590" height="1279" loading="lazy"></div>
+          <div class="cel"><img src="img/telas/app-profissional_check-in.webp" alt="Tela real do app do profissional: check-in. O cabeçalho é rosa, com o título em branco. Abaixo da foto do lugar, a tela mostra a data, os horários de check-in e de check-out e o valor." width="590" height="1279" loading="lazy"></div>
+        </div>
+      </div>
+
+      <div class="g palco palco-a">
+        <div class="palco-txt">
+          <h3>App da empresa</h3>
+          <p>No app da empresa, o navy é a cor da frente: faz o botão principal, com letra branca, e o cabeçalho do perfil do profissional. O rosa fica no destaque.</p>
+          <dl class="receita">
+            <div><dt>Telas</dt><dd>Criar vaga, escolher candidatos e <span class="num">check-in</span>.</dd></div>
+            <div><dt>Para quem</dt><dd>A empresa.</dd></div>
+          </dl>
+        </div>
+        <div class="palco-fig fig-app">
+          <div class="cel"><img src="img/telas/app-empresa_criar-vaga.webp" alt="Tela real do app da empresa: criar vaga. A tela pede a data, o horário de entrada e as horas de trabalho, e o botão Avançar vai em navy com letra branca." width="590" height="1279" loading="lazy"></div>
+          <div class="cel"><img src="img/telas/app-empresa_escolher-candidatos.webp" alt="Tela real do app da empresa: escolher candidatos. Um cartão resume a vaga, com um botão rosa e um botão navy, os dois com letra branca. Abaixo, os candidatos aparecem com foto, nota e número de trabalhos." width="590" height="1279" loading="lazy"></div>
+          <div class="cel"><img src="img/telas/app-empresa_check-in.webp" alt="Tela real do app da empresa: check-in do profissional. O cabeçalho é navy, com o nome e a nota do profissional em branco, e o botão Habilitar check-in vai em navy com letra branca." width="590" height="1279" loading="lazy"></div>
         </div>
       </div>
 
@@ -1249,7 +2001,7 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
 
   <div class="sec">
     <div class="w">
-      <div class="g dupla">
+      <div class="g dupla" id="produto-temas">
         <header>
           <h3>Os dois temas</h3>
           <p>O que cada tema usa. A paleta é a mesma, e muda o papel de cada cor.</p>
@@ -1274,6 +2026,181 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
         </table>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- arquivos -->
+<section id="arquivos" class="sec fundo" data-sec>
+  <div class="w">
+    <header class="g sec-h">
+      <h2>Arquivos</h2>
+      <p>O logo nas três cores e as fontes de cada projeto. O logo de qualquer peça sai daqui.</p>
+    </header>
+
+    <article class="g ficha ficha-alto">
+      <header><h3>Logo</h3><p class="nota">Três arquivos, um por cor: navy, bege e branco. Cada um em SVG e em PNG.</p></header>
+      <div>
+        <div class="arqs">
+          <figure class="arq">
+            <div class="campo" style="--f:#142444" role="img" aria-label="Logo da estaff em navy, sobre branco."><span style="--b:#FFFFFF"><svg viewBox="34 34 560 163.5" fill="currentColor" aria-hidden="true"><path d="M119.415 79.4518C127.573 83.0746 134.313 88.8078 139.633 96.6162C144.422 103.51 147.543 111.494 148.962 120.569C149.778 125.88 150.133 133.583 149.955 143.572H64.789C65.2501 155.214 69.3293 163.375 77.0266 168.053C81.7088 170.972 87.3132 172.414 93.8754 172.414C100.828 172.414 106.503 170.655 110.866 167.103C113.243 165.204 115.335 162.53 117.144 159.119H148.359C147.543 166.013 143.748 172.977 137.008 180.082C126.544 191.372 111.859 197 93.0241 197C77.4523 197 63.7248 192.252 51.842 182.72C39.9592 173.223 34 157.747 34 136.291C34 116.208 39.3562 100.802 50.1039 90.0741C60.8517 79.3463 74.7919 74 91.9245 74C102.105 74.0352 111.256 75.829 119.415 79.4518ZM73.6923 105.656C69.3648 110.088 66.669 116.067 65.5339 123.594H118.209C117.641 115.539 114.945 109.454 110.05 105.269C105.191 101.118 99.1252 99.008 91.9245 99.008C84.0854 99.0431 78.0198 101.224 73.6923 105.656Z"/><path d="M186.018 156.129C186.656 161.501 188.076 165.328 190.241 167.611C194.038 171.649 201.101 173.65 211.392 173.65C217.426 173.65 222.217 172.772 225.801 170.981C229.35 169.226 231.124 166.557 231.124 163.011C231.124 159.605 229.705 157.042 226.83 155.251C223.955 153.495 213.309 150.44 194.819 146.122C181.511 142.856 172.141 138.783 166.711 133.902C161.282 129.092 158.549 122.14 158.549 113.081C158.549 102.406 162.808 93.2067 171.29 85.517C179.772 77.8273 191.731 74 207.169 74C221.791 74 233.715 76.8792 242.942 82.6377C252.17 88.3962 257.457 98.3683 258.806 112.519H228.214C227.788 108.621 226.688 105.531 224.878 103.284C221.507 99.1758 215.758 97.1393 207.666 97.1393C200.994 97.1393 196.238 98.1576 193.399 100.229C190.56 102.266 189.141 104.689 189.141 107.462C189.141 110.939 190.631 113.432 193.648 115.012C196.664 116.627 207.311 119.436 225.588 123.404C237.761 126.248 246.917 130.531 252.986 136.255C258.983 142.048 262 149.317 262 158.025C262 169.507 257.67 178.847 249.046 186.115C240.422 193.383 227.043 197 208.979 197C190.56 197 176.932 193.173 168.167 185.483C159.401 177.793 155 167.997 155 156.129H186.018Z"/><path d="M269 100.701V78.7924H285.18V46H315.182V78.7924H334V100.701H315.182V162.861C315.182 167.678 315.78 170.675 316.976 171.888C318.172 173.066 321.865 173.673 328.056 173.673C328.97 173.673 329.955 173.672 330.975 173.601C331.995 173.565 333.015 173.53 334 173.423V196.402L319.649 196.938C305.334 197.437 295.521 194.939 290.28 189.373C286.868 185.84 285.18 180.417 285.18 173.066V100.666H269V100.701Z"/><path d="M396.387 122.743C402.064 122.035 406.144 121.15 408.592 120.053C412.992 118.212 415.191 115.31 415.191 111.381C415.191 106.603 413.488 103.311 410.118 101.47C406.747 99.63 401.78 98.7452 395.287 98.7452C387.978 98.7452 382.762 100.515 379.746 104.09C377.582 106.744 376.127 110.284 375.382 114.779H345.862C346.501 104.585 349.374 96.1968 354.484 89.6134C362.609 79.349 376.553 74.2168 396.316 74.2168C409.16 74.2168 420.585 76.7652 430.59 81.8266C440.596 86.888 445.563 96.4445 445.563 110.496V164.013C445.563 167.729 445.634 172.224 445.776 177.498C445.989 181.497 446.592 184.223 447.585 185.639C448.579 187.054 450.105 188.258 452.092 189.178V197H418.81C417.888 194.629 417.249 189.107 416.894 187.019C416.54 184.966 416.256 182.595 416.043 179.94C411.785 184.506 406.889 188.399 401.354 191.62C394.719 195.407 387.233 197.283 378.895 197.283C368.25 197.283 359.451 194.275 352.497 188.222C345.543 182.17 342.065 173.64 342.065 162.597C342.065 148.262 347.636 137.856 358.812 131.45C364.95 127.946 373.963 125.468 385.849 123.946L396.387 122.743ZM415.085 136.971C413.133 138.175 411.147 139.166 409.16 139.909C407.173 140.652 404.441 141.36 400.964 141.997L394.009 143.271C387.481 144.404 382.797 145.82 379.959 147.448C375.134 150.244 372.721 154.562 372.721 160.402C372.721 165.605 374.176 169.393 377.121 171.693C380.065 174.029 383.649 175.162 387.871 175.162C394.541 175.162 400.715 173.251 406.357 169.393C411.998 165.535 414.907 158.526 415.12 148.297V136.971H415.085Z"/><path d="M516.864 34.1447C518.411 34.2533 520.555 34.4344 523.227 34.6515V60.0626C521.539 59.8454 518.657 59.6644 514.685 59.5558C510.677 59.4472 507.9 60.3521 506.389 62.3068C504.877 64.2615 504.104 66.3611 504.104 68.714C504.104 71.0668 504.104 74.3971 504.104 78.777H524V100.785H504.104V197H474.014V100.785H457V78.777H473.592V71.103C473.592 58.3251 475.666 49.529 479.849 44.7146C484.243 37.5474 494.824 34 511.626 34C513.56 34 515.317 34.0361 516.864 34.1447Z"/><path d="M586.758 34.1447C588.327 34.2533 590.504 34.4344 593.215 34.6515V60.0626C591.503 59.8454 588.577 59.6644 584.546 59.5558C580.478 59.4472 577.66 60.3521 576.126 62.3068C574.592 64.2615 573.807 66.3611 573.807 68.714C573.807 71.0668 573.807 74.3971 573.807 78.777H594V100.785H573.807V197H543.268V100.785H526V78.777H542.84V71.103C542.84 58.3251 544.944 49.529 549.19 44.7146C553.649 37.5474 564.388 34 581.442 34C583.44 34 585.188 34.0361 586.758 34.1447Z"/></svg></span></div>
+            <figcaption>
+              <div class="arq-n"><b>Navy</b><span class="num">#142444</span></div>
+              <div class="chips">
+                <button class="chip" type="button" data-baixar="navy" data-hex="#142444" aria-label="Baixar o logo navy em SVG"><svg class="ic" aria-hidden="true"><use href="#i-baixar"/></svg>SVG</button>
+                <button class="chip" type="button" data-baixar="navy" data-hex="#142444" data-formato="png" aria-label="Baixar o logo navy em PNG"><svg class="ic" aria-hidden="true"><use href="#i-baixar"/></svg>PNG</button>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="arq">
+            <div class="campo" style="--f:#ECD4A4" role="img" aria-label="Logo da estaff em bege, sobre navy."><span style="--b:#142444"><svg viewBox="34 34 560 163.5" fill="currentColor" aria-hidden="true"><path d="M119.415 79.4518C127.573 83.0746 134.313 88.8078 139.633 96.6162C144.422 103.51 147.543 111.494 148.962 120.569C149.778 125.88 150.133 133.583 149.955 143.572H64.789C65.2501 155.214 69.3293 163.375 77.0266 168.053C81.7088 170.972 87.3132 172.414 93.8754 172.414C100.828 172.414 106.503 170.655 110.866 167.103C113.243 165.204 115.335 162.53 117.144 159.119H148.359C147.543 166.013 143.748 172.977 137.008 180.082C126.544 191.372 111.859 197 93.0241 197C77.4523 197 63.7248 192.252 51.842 182.72C39.9592 173.223 34 157.747 34 136.291C34 116.208 39.3562 100.802 50.1039 90.0741C60.8517 79.3463 74.7919 74 91.9245 74C102.105 74.0352 111.256 75.829 119.415 79.4518ZM73.6923 105.656C69.3648 110.088 66.669 116.067 65.5339 123.594H118.209C117.641 115.539 114.945 109.454 110.05 105.269C105.191 101.118 99.1252 99.008 91.9245 99.008C84.0854 99.0431 78.0198 101.224 73.6923 105.656Z"/><path d="M186.018 156.129C186.656 161.501 188.076 165.328 190.241 167.611C194.038 171.649 201.101 173.65 211.392 173.65C217.426 173.65 222.217 172.772 225.801 170.981C229.35 169.226 231.124 166.557 231.124 163.011C231.124 159.605 229.705 157.042 226.83 155.251C223.955 153.495 213.309 150.44 194.819 146.122C181.511 142.856 172.141 138.783 166.711 133.902C161.282 129.092 158.549 122.14 158.549 113.081C158.549 102.406 162.808 93.2067 171.29 85.517C179.772 77.8273 191.731 74 207.169 74C221.791 74 233.715 76.8792 242.942 82.6377C252.17 88.3962 257.457 98.3683 258.806 112.519H228.214C227.788 108.621 226.688 105.531 224.878 103.284C221.507 99.1758 215.758 97.1393 207.666 97.1393C200.994 97.1393 196.238 98.1576 193.399 100.229C190.56 102.266 189.141 104.689 189.141 107.462C189.141 110.939 190.631 113.432 193.648 115.012C196.664 116.627 207.311 119.436 225.588 123.404C237.761 126.248 246.917 130.531 252.986 136.255C258.983 142.048 262 149.317 262 158.025C262 169.507 257.67 178.847 249.046 186.115C240.422 193.383 227.043 197 208.979 197C190.56 197 176.932 193.173 168.167 185.483C159.401 177.793 155 167.997 155 156.129H186.018Z"/><path d="M269 100.701V78.7924H285.18V46H315.182V78.7924H334V100.701H315.182V162.861C315.182 167.678 315.78 170.675 316.976 171.888C318.172 173.066 321.865 173.673 328.056 173.673C328.97 173.673 329.955 173.672 330.975 173.601C331.995 173.565 333.015 173.53 334 173.423V196.402L319.649 196.938C305.334 197.437 295.521 194.939 290.28 189.373C286.868 185.84 285.18 180.417 285.18 173.066V100.666H269V100.701Z"/><path d="M396.387 122.743C402.064 122.035 406.144 121.15 408.592 120.053C412.992 118.212 415.191 115.31 415.191 111.381C415.191 106.603 413.488 103.311 410.118 101.47C406.747 99.63 401.78 98.7452 395.287 98.7452C387.978 98.7452 382.762 100.515 379.746 104.09C377.582 106.744 376.127 110.284 375.382 114.779H345.862C346.501 104.585 349.374 96.1968 354.484 89.6134C362.609 79.349 376.553 74.2168 396.316 74.2168C409.16 74.2168 420.585 76.7652 430.59 81.8266C440.596 86.888 445.563 96.4445 445.563 110.496V164.013C445.563 167.729 445.634 172.224 445.776 177.498C445.989 181.497 446.592 184.223 447.585 185.639C448.579 187.054 450.105 188.258 452.092 189.178V197H418.81C417.888 194.629 417.249 189.107 416.894 187.019C416.54 184.966 416.256 182.595 416.043 179.94C411.785 184.506 406.889 188.399 401.354 191.62C394.719 195.407 387.233 197.283 378.895 197.283C368.25 197.283 359.451 194.275 352.497 188.222C345.543 182.17 342.065 173.64 342.065 162.597C342.065 148.262 347.636 137.856 358.812 131.45C364.95 127.946 373.963 125.468 385.849 123.946L396.387 122.743ZM415.085 136.971C413.133 138.175 411.147 139.166 409.16 139.909C407.173 140.652 404.441 141.36 400.964 141.997L394.009 143.271C387.481 144.404 382.797 145.82 379.959 147.448C375.134 150.244 372.721 154.562 372.721 160.402C372.721 165.605 374.176 169.393 377.121 171.693C380.065 174.029 383.649 175.162 387.871 175.162C394.541 175.162 400.715 173.251 406.357 169.393C411.998 165.535 414.907 158.526 415.12 148.297V136.971H415.085Z"/><path d="M516.864 34.1447C518.411 34.2533 520.555 34.4344 523.227 34.6515V60.0626C521.539 59.8454 518.657 59.6644 514.685 59.5558C510.677 59.4472 507.9 60.3521 506.389 62.3068C504.877 64.2615 504.104 66.3611 504.104 68.714C504.104 71.0668 504.104 74.3971 504.104 78.777H524V100.785H504.104V197H474.014V100.785H457V78.777H473.592V71.103C473.592 58.3251 475.666 49.529 479.849 44.7146C484.243 37.5474 494.824 34 511.626 34C513.56 34 515.317 34.0361 516.864 34.1447Z"/><path d="M586.758 34.1447C588.327 34.2533 590.504 34.4344 593.215 34.6515V60.0626C591.503 59.8454 588.577 59.6644 584.546 59.5558C580.478 59.4472 577.66 60.3521 576.126 62.3068C574.592 64.2615 573.807 66.3611 573.807 68.714C573.807 71.0668 573.807 74.3971 573.807 78.777H594V100.785H573.807V197H543.268V100.785H526V78.777H542.84V71.103C542.84 58.3251 544.944 49.529 549.19 44.7146C553.649 37.5474 564.388 34 581.442 34C583.44 34 585.188 34.0361 586.758 34.1447Z"/></svg></span></div>
+            <figcaption>
+              <div class="arq-n"><b>Bege</b><span class="num">#ECD4A4</span></div>
+              <div class="chips">
+                <button class="chip" type="button" data-baixar="bege" data-hex="#ECD4A4" aria-label="Baixar o logo bege em SVG"><svg class="ic" aria-hidden="true"><use href="#i-baixar"/></svg>SVG</button>
+                <button class="chip" type="button" data-baixar="bege" data-hex="#ECD4A4" data-formato="png" aria-label="Baixar o logo bege em PNG"><svg class="ic" aria-hidden="true"><use href="#i-baixar"/></svg>PNG</button>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="arq">
+            <div class="campo" style="--f:#FFFFFF" role="img" aria-label="Logo da estaff em branco, sobre azul royal."><span style="--b:#0933A3"><svg viewBox="34 34 560 163.5" fill="currentColor" aria-hidden="true"><path d="M119.415 79.4518C127.573 83.0746 134.313 88.8078 139.633 96.6162C144.422 103.51 147.543 111.494 148.962 120.569C149.778 125.88 150.133 133.583 149.955 143.572H64.789C65.2501 155.214 69.3293 163.375 77.0266 168.053C81.7088 170.972 87.3132 172.414 93.8754 172.414C100.828 172.414 106.503 170.655 110.866 167.103C113.243 165.204 115.335 162.53 117.144 159.119H148.359C147.543 166.013 143.748 172.977 137.008 180.082C126.544 191.372 111.859 197 93.0241 197C77.4523 197 63.7248 192.252 51.842 182.72C39.9592 173.223 34 157.747 34 136.291C34 116.208 39.3562 100.802 50.1039 90.0741C60.8517 79.3463 74.7919 74 91.9245 74C102.105 74.0352 111.256 75.829 119.415 79.4518ZM73.6923 105.656C69.3648 110.088 66.669 116.067 65.5339 123.594H118.209C117.641 115.539 114.945 109.454 110.05 105.269C105.191 101.118 99.1252 99.008 91.9245 99.008C84.0854 99.0431 78.0198 101.224 73.6923 105.656Z"/><path d="M186.018 156.129C186.656 161.501 188.076 165.328 190.241 167.611C194.038 171.649 201.101 173.65 211.392 173.65C217.426 173.65 222.217 172.772 225.801 170.981C229.35 169.226 231.124 166.557 231.124 163.011C231.124 159.605 229.705 157.042 226.83 155.251C223.955 153.495 213.309 150.44 194.819 146.122C181.511 142.856 172.141 138.783 166.711 133.902C161.282 129.092 158.549 122.14 158.549 113.081C158.549 102.406 162.808 93.2067 171.29 85.517C179.772 77.8273 191.731 74 207.169 74C221.791 74 233.715 76.8792 242.942 82.6377C252.17 88.3962 257.457 98.3683 258.806 112.519H228.214C227.788 108.621 226.688 105.531 224.878 103.284C221.507 99.1758 215.758 97.1393 207.666 97.1393C200.994 97.1393 196.238 98.1576 193.399 100.229C190.56 102.266 189.141 104.689 189.141 107.462C189.141 110.939 190.631 113.432 193.648 115.012C196.664 116.627 207.311 119.436 225.588 123.404C237.761 126.248 246.917 130.531 252.986 136.255C258.983 142.048 262 149.317 262 158.025C262 169.507 257.67 178.847 249.046 186.115C240.422 193.383 227.043 197 208.979 197C190.56 197 176.932 193.173 168.167 185.483C159.401 177.793 155 167.997 155 156.129H186.018Z"/><path d="M269 100.701V78.7924H285.18V46H315.182V78.7924H334V100.701H315.182V162.861C315.182 167.678 315.78 170.675 316.976 171.888C318.172 173.066 321.865 173.673 328.056 173.673C328.97 173.673 329.955 173.672 330.975 173.601C331.995 173.565 333.015 173.53 334 173.423V196.402L319.649 196.938C305.334 197.437 295.521 194.939 290.28 189.373C286.868 185.84 285.18 180.417 285.18 173.066V100.666H269V100.701Z"/><path d="M396.387 122.743C402.064 122.035 406.144 121.15 408.592 120.053C412.992 118.212 415.191 115.31 415.191 111.381C415.191 106.603 413.488 103.311 410.118 101.47C406.747 99.63 401.78 98.7452 395.287 98.7452C387.978 98.7452 382.762 100.515 379.746 104.09C377.582 106.744 376.127 110.284 375.382 114.779H345.862C346.501 104.585 349.374 96.1968 354.484 89.6134C362.609 79.349 376.553 74.2168 396.316 74.2168C409.16 74.2168 420.585 76.7652 430.59 81.8266C440.596 86.888 445.563 96.4445 445.563 110.496V164.013C445.563 167.729 445.634 172.224 445.776 177.498C445.989 181.497 446.592 184.223 447.585 185.639C448.579 187.054 450.105 188.258 452.092 189.178V197H418.81C417.888 194.629 417.249 189.107 416.894 187.019C416.54 184.966 416.256 182.595 416.043 179.94C411.785 184.506 406.889 188.399 401.354 191.62C394.719 195.407 387.233 197.283 378.895 197.283C368.25 197.283 359.451 194.275 352.497 188.222C345.543 182.17 342.065 173.64 342.065 162.597C342.065 148.262 347.636 137.856 358.812 131.45C364.95 127.946 373.963 125.468 385.849 123.946L396.387 122.743ZM415.085 136.971C413.133 138.175 411.147 139.166 409.16 139.909C407.173 140.652 404.441 141.36 400.964 141.997L394.009 143.271C387.481 144.404 382.797 145.82 379.959 147.448C375.134 150.244 372.721 154.562 372.721 160.402C372.721 165.605 374.176 169.393 377.121 171.693C380.065 174.029 383.649 175.162 387.871 175.162C394.541 175.162 400.715 173.251 406.357 169.393C411.998 165.535 414.907 158.526 415.12 148.297V136.971H415.085Z"/><path d="M516.864 34.1447C518.411 34.2533 520.555 34.4344 523.227 34.6515V60.0626C521.539 59.8454 518.657 59.6644 514.685 59.5558C510.677 59.4472 507.9 60.3521 506.389 62.3068C504.877 64.2615 504.104 66.3611 504.104 68.714C504.104 71.0668 504.104 74.3971 504.104 78.777H524V100.785H504.104V197H474.014V100.785H457V78.777H473.592V71.103C473.592 58.3251 475.666 49.529 479.849 44.7146C484.243 37.5474 494.824 34 511.626 34C513.56 34 515.317 34.0361 516.864 34.1447Z"/><path d="M586.758 34.1447C588.327 34.2533 590.504 34.4344 593.215 34.6515V60.0626C591.503 59.8454 588.577 59.6644 584.546 59.5558C580.478 59.4472 577.66 60.3521 576.126 62.3068C574.592 64.2615 573.807 66.3611 573.807 68.714C573.807 71.0668 573.807 74.3971 573.807 78.777H594V100.785H573.807V197H543.268V100.785H526V78.777H542.84V71.103C542.84 58.3251 544.944 49.529 549.19 44.7146C553.649 37.5474 564.388 34 581.442 34C583.44 34 585.188 34.0361 586.758 34.1447Z"/></svg></span></div>
+            <figcaption>
+              <div class="arq-n"><b>Branco</b><span class="num">#FFFFFF</span></div>
+              <div class="chips">
+                <button class="chip" type="button" data-baixar="branco" data-hex="#FFFFFF" aria-label="Baixar o logo branco em SVG"><svg class="ic" aria-hidden="true"><use href="#i-baixar"/></svg>SVG</button>
+                <button class="chip" type="button" data-baixar="branco" data-hex="#FFFFFF" data-formato="png" aria-label="Baixar o logo branco em PNG"><svg class="ic" aria-hidden="true"><use href="#i-baixar"/></svg>PNG</button>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+        <dl class="regras">
+          <div><dt>SVG</dt><dd>Para impressão e para quem trabalha em ferramenta de design.</dd></div>
+          <div><dt>PNG</dt><dd>Fundo transparente, <span class="num">2.000&nbsp;px</span> de largura. Para apresentação, documento e ferramenta de escritório.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="g ficha">
+      <header><h3>Fontes</h3></header>
+      <div>
+        <table class="fontes">
+          <thead><tr><th scope="col">Projeto</th><th scope="col">Fonte</th><th scope="col">No Google Fonts</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Site, portal do cliente e este kit</th><td data-l="Fonte">DM Sans</td><td data-l="No Google Fonts"><a href="https://fonts.google.com/specimen/DM+Sans" target="_blank" rel="noopener" aria-label="DM Sans no Google Fonts">DM Sans<svg class="ic" aria-hidden="true"><use href="#i-fora"/></svg></a></td></tr>
+            <tr><th scope="row">Apresentações</th><td data-l="Fonte">Playfair Display no título e Montserrat no texto</td><td data-l="No Google Fonts"><a href="https://fonts.google.com/specimen/Playfair+Display" target="_blank" rel="noopener" aria-label="Playfair Display no Google Fonts">Playfair Display<svg class="ic" aria-hidden="true"><use href="#i-fora"/></svg></a><a href="https://fonts.google.com/specimen/Montserrat" target="_blank" rel="noopener" aria-label="Montserrat no Google Fonts">Montserrat<svg class="ic" aria-hidden="true"><use href="#i-fora"/></svg></a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="g ficha ficha-alto">
+      <header><h3>Cores</h3></header>
+      <div class="todas">
+        <div class="prop" role="img" aria-label="As oito cores da estaff: navy, navy profundo, bege institucional, rosa, azul royal, fundo claro, branco e texto.">
+          <i style="--n:1;--c:#142444"></i><i style="--n:1;--c:#030F30"></i><i style="--n:1;--c:#ECD4A4"></i><i style="--n:1;--c:#EC4464"></i><i style="--n:1;--c:#0933A3"></i><i style="--n:1;--c:#F8F8F8"></i><i style="--n:1;--c:#FFFFFF"></i><i style="--n:1;--c:#333238"></i>
+        </div>
+        <div class="todas-pe">
+        <ul class="prop-leg num">
+          <li><i style="--c:#142444"></i>Navy <b>#142444</b></li>
+          <li><i style="--c:#030F30"></i>Navy profundo <b>#030F30</b></li>
+          <li><i style="--c:#ECD4A4"></i>Bege institucional <b>#ECD4A4</b></li>
+          <li><i style="--c:#EC4464"></i>Rosa <b>#EC4464</b></li>
+          <li><i style="--c:#0933A3"></i>Azul royal <b>#0933A3</b></li>
+          <li><i style="--c:#F8F8F8"></i>Fundo claro <b>#F8F8F8</b></li>
+          <li><i style="--c:#FFFFFF"></i>Branco <b>#FFFFFF</b></li>
+          <li><i style="--c:#333238"></i>Texto <b>#333238</b></li>
+        </ul>
+        <button class="bt bt-2" type="button" data-copiar-cores><svg class="ic" aria-hidden="true"><use href="#i-copiar"/></svg>Copiar cores</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- sinais de alerta -->
+<section id="alertas" class="sec al" data-sec>
+  <div class="w">
+    <header class="g sec-h">
+      <h2>Sinais de alerta</h2>
+      <p>Peça com qualquer item desta lista volta antes de sair.</p>
+    </header>
+
+    <article class="g ficha">
+      <header><h3>Logo</h3></header>
+      <div>
+        <ul class="nao-lista nao-ficha" role="list">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>Logo redesenhado ou gerado, ou a palavra estaff digitada em uma fonte no lugar do logo.</span><a class="vai" href="#logo-nao"><b>Logo</b>: o que não fazer</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>Logo esticado ou achatado, girado ou inclinado, ou com sombra, contorno ou efeito.</span><a class="vai" href="#logo-nao"><b>Logo</b>: o que não fazer</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>Logo pintado de rosa, de azul royal ou de qualquer cor que não seja navy, bege ou branco.</span><a class="vai" href="#logo-nao"><b>Logo</b>: o que não fazer</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span class="num">Logo com menos de 64&nbsp;px de largura em tela, medidos na peça em tamanho real, ou com menos de 18&nbsp;mm de largura em impresso.</span><a class="vai" href="#logo-minimo"><b>Logo</b>: tamanho mínimo</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>Texto, foto, borda da peça ou outro logo dentro da área de proteção.</span><a class="vai" href="#logo-protecao"><b>Logo</b>: área de proteção</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="g ficha">
+      <header><h3>Cor</h3></header>
+      <div>
+        <ul class="nao-lista nao-ficha" role="list">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>Navy sobre azul royal. Um azul não vai sobre o outro.</span><a class="vai" href="#cores-royal"><b>Cores</b>: azul royal</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>Azul royal no logo, no texto ou no lugar do navy em documento, apresentação e tela.</span><a class="vai" href="#cores-royal"><b>Cores</b>: azul royal</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>Campo rosa com logo ou texto que não é branco, ou com texto pequeno.</span><a class="vai" href="#cores"><b>Cores</b>: rosa</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>Bege como cor de logo ou de texto sobre branco ou sobre fundo claro.</span><a class="vai" href="#cores-bege"><b>Cores</b>: bege institucional</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>Rosa como texto corrido sobre o bege.</span><a class="vai" href="#cores-bege"><b>Cores</b>: bege institucional</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="g ficha">
+      <header><h3>Fonte</h3></header>
+      <div>
+        <ul class="nao-lista nao-ficha" role="list">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>Fonte que varia dentro do mesmo projeto.</span><a class="vai" href="#tipografia"><b>Tipografia</b></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="g ficha">
+      <header><h3>Voz</h3></header>
+      <div>
+        <ul class="nao-lista nao-ficha" role="list">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>Linguagem de venda ou que tenta encantar.</span><a class="vai" href="#voz-regras"><b>Voz</b>: regras</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>Humor, emoji ou ponto de exclamação.</span><a class="vai" href="#voz-regras"><b>Voz</b>: regras</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>“Pra” fora do WhatsApp e do app.</span><a class="vai" href="#voz-regras"><b>Voz</b>: regras</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>Nome da marca com maiúscula fora do início de frase.</span><a class="vai" href="#voz-regras"><b>Voz</b>: regras</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>Nome, cor ou assinatura em comum entre estaff e eshows, em peça para o público.</span><a class="vai" href="#voz-regras"><b>Voz</b>: regras</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>A frase “trabalhe quando quiser”.</span><a class="vai" href="#fundacao-confianca"><b>Fundação</b>: confiança, para os dois lados</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>O propósito em anúncio.</span><a class="vai" href="#fundacao-proposito"><b>Fundação</b>: propósito</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>Histórico prometido para todo candidato.</span><a class="vai" href="#voz-lados"><b>Voz</b>: o que cada lado ouve</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>Concorrente citado, ou “contra o grupo de WhatsApp”.</span><a class="vai" href="#voz-comparacao"><b>Voz</b>: comparação</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>Opinião sobre a lei, no fim da escala 6x1.</span><a class="vai" href="#voz-escala"><b>Voz</b>: fim da escala 6x1</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="g ficha">
+      <header><h3>Número</h3></header>
+      <div>
+        <ul class="nao-lista nao-ficha" role="list">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>Número da base da estaff sem a régua dita.</span><a class="vai" href="#voz-numeros"><b>Voz</b>: números</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>Número novo que não foi conferido na base da estaff.</span><a class="vai" href="#voz-numeros"><b>Voz</b>: números</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>Número de fora da estaff sem a fonte ao lado.</span><a class="vai" href="#voz-numeros"><b>Voz</b>: números</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span class="num">“1,6 milhão de profissionais” sem “cadastrados”, ou fora da comunicação com a empresa.</span><a class="vai" href="#voz-numeros"><b>Voz</b>: números</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="g ficha">
+      <header><h3>Imagem</h3></header>
+      <div>
+        <ul class="nao-lista nao-ficha" role="list">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>Tela do app, do site ou do portal que não é a tela real.</span><a class="vai" href="#foto-mostra"><b>Fotografia</b>: o que a foto mostra</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>Foto de cliente ou de profissional sem autorização.</span><a class="vai" href="#foto-origem"><b>Fotografia</b>: de onde vem a foto</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>Imagem gerada apresentada como cliente ou como profissional real.</span><a class="vai" href="#foto-origem"><b>Fotografia</b>: de onde vem a foto</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>Texto sobre a foto, ou véu escuro sobre a foto para segurar título.</span><a class="vai" href="#foto-peca"><b>Fotografia</b>: na peça</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-nao"/></svg><span>Pessoa inteira recortada do fundo.</span><a class="vai" href="#foto-peca"><b>Fotografia</b>: na peça</a></li>
+        </ul>
+      </div>
+    </article>
   </div>
 </section>
 </main>
@@ -1346,19 +2273,55 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
 
   // o logo sai dos mesmos seis paths desta página, no quadro do arquivo original
   const paths = document.getElementById('logo-fonte').innerHTML;
+  const arquivoSvg = (hex, largura = 628, altura = 232) => new Blob(
+    [`<svg xmlns="http://www.w3.org/2000/svg" width="${largura}" height="${altura}" viewBox="0 0 628 232" fill="${hex}">${paths}</svg>\n`],
+    { type: 'image/svg+xml' },
+  );
+  const salva = (blob, arquivo) => {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = arquivo;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  };
+  // o PNG sai do mesmo SVG, desenhado em 2.000 px de largura sobre fundo transparente
+  const arquivoPng = async (hex) => {
+    const largura = 2000;
+    const altura = Math.round(largura * 232 / 628);
+    const url = URL.createObjectURL(arquivoSvg(hex, largura, altura));
+    try {
+      const imagem = new Image();
+      imagem.src = url;
+      await imagem.decode();
+      const tela = document.createElement('canvas');
+      tela.width = largura;
+      tela.height = altura;
+      tela.getContext('2d').drawImage(imagem, 0, 0, largura, altura);
+      const blob = await new Promise((pronto) => tela.toBlob(pronto, 'image/png'));
+      if (!blob) throw new Error('sem PNG');
+      return blob;
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  };
   document.querySelectorAll('[data-baixar]').forEach((botao) => {
-    botao.addEventListener('click', () => {
+    botao.addEventListener('click', async () => {
       const nome = botao.dataset.baixar;
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="628" height="232" viewBox="0 0 628 232" fill="${botao.dataset.hex}">${paths}</svg>\n`;
-      const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `estaff-logo-${nome}.svg`;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-      diz(`Logo em ${nome} baixado em SVG`);
+      const hex = botao.dataset.hex;
+      if (botao.dataset.formato !== 'png') {
+        salva(arquivoSvg(hex), `estaff-logo-${nome}.svg`);
+        diz(`Logo em ${nome} baixado em SVG`);
+        return;
+      }
+      try {
+        salva(await arquivoPng(hex), `estaff-logo-${nome}.png`);
+        diz(`Logo em ${nome} baixado em PNG`);
+      } catch (erro) {
+        diz('Não deu para gerar o PNG aqui. Baixe o logo em SVG.');
+      }
     });
   });
 
