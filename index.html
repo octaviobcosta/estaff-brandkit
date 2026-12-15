@@ -861,7 +861,7 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
       <a href="#arquivos">Arquivos</a>
       <a href="#alertas">Alertas</a>
     </nav>
-    <button class="bt bt-2" type="button" data-baixar="navy" data-hex="#142444"><svg class="ic" aria-hidden="true"><use href="#i-baixar"/></svg>Baixar logo</button>
+    <a class="bt bt-2" href="arquivos/estaff-logos.zip" download="estaff-logos.zip" data-kit><svg class="ic" aria-hidden="true"><use href="#i-baixar"/></svg>Baixar logo</a>
   </div>
 </header>
 
@@ -872,7 +872,7 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
     <h1>Brand kit da estaff</h1>
     <p>O que a marca estaff é, como ela se parece e como se aplica. Para a equipe e para quem produz peças com a marca.</p>
     <div class="acoes">
-      <button class="bt bt-1" type="button" data-baixar="navy" data-hex="#142444"><svg class="ic" aria-hidden="true"><use href="#i-baixar"/></svg>Baixar logo</button>
+      <a class="bt bt-1" href="arquivos/estaff-logos.zip" download="estaff-logos.zip" data-kit><svg class="ic" aria-hidden="true"><use href="#i-baixar"/></svg>Baixar logo</a>
       <button class="bt bt-2" type="button" data-copiar-cores><svg class="ic" aria-hidden="true"><use href="#i-copiar"/></svg>Copiar cores</button>
     </div>
   </div>
@@ -2075,6 +2075,7 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
         <dl class="regras">
           <div><dt>SVG</dt><dd>Para impressão e para quem trabalha em ferramenta de design.</dd></div>
           <div><dt>PNG</dt><dd>Fundo transparente, <span class="num">2.000&nbsp;px</span> de largura. Para apresentação, documento e ferramenta de escritório.</dd></div>
+          <div><dt>Kit</dt><dd>O botão Baixar logo, no alto da página, traz tudo de uma vez: os três logos sem fundo e cada logo sobre os seus fundos, em SVG e em PNG.</dd></div>
         </dl>
       </div>
     </article>
@@ -2323,6 +2324,10 @@ h3{font-size:24px;line-height:1.25;letter-spacing:-.012em}
         diz('Não deu para gerar o PNG aqui. Baixe o logo em SVG.');
       }
     });
+  });
+  // o botão "Baixar logo" entrega o kit inteiro: um zip pronto, com os logos sem fundo e sobre cada fundo
+  document.querySelectorAll('[data-kit]').forEach((link) => {
+    link.addEventListener('click', () => diz('Kit de logos baixado, em SVG e em PNG'));
   });
 
   // a navegação mostra em que seção o leitor está
